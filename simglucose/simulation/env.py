@@ -55,13 +55,23 @@ class T1DSimEnv(object):
         patient_mdl_act = Action(insulin=insulin, CHO=CHO)
 
         # State update
-        self.patient.step(patient_mdl_act)
+        mods = {}
+        get_mods = getattr(self.scenario, "get_modifiers", None)
+        if callable(get_mods):
+            try:
+                mods = get_mods(self.time) or {}
+            except Exception:
+                mods = {}
+        if mods:
+            self.patient.step(patient_mdl_act, param_mods=mods)
+        else:
+            self.patient.step(patient_mdl_act)
 
         # next observation
         BG = self.patient.observation.Gsub
         CGM = self.sensor.measure(self.patient)
 
-        return CHO, insulin, BG, CGM
+        return CHO, insulin, BG, CGM, mods
 
     def step(self, action, reward_fun=risk_diff):
         """
@@ -71,14 +81,16 @@ class T1DSimEnv(object):
         insulin = 0.0
         BG = 0.0
         CGM = 0.0
+        last_mods = {}
 
         for _ in range(int(self.sample_time)):
             # Compute moving average as the sample measurements
-            tmp_CHO, tmp_insulin, tmp_BG, tmp_CGM = self.mini_step(action)
+            tmp_CHO, tmp_insulin, tmp_BG, tmp_CGM, tmp_mods = self.mini_step(action)
             CHO += tmp_CHO / self.sample_time
             insulin += tmp_insulin / self.sample_time
             BG += tmp_BG / self.sample_time
             CGM += tmp_CGM / self.sample_time
+            last_mods = tmp_mods or {}
 
         # Compute risk index
         horizon = 1
@@ -87,11 +99,27 @@ class T1DSimEnv(object):
         # Record current action
         self.CHO_hist.append(CHO)
         self.insulin_hist.append(insulin)
+        # Record disturbance modifiers (ground truth) for analysis/figures
+        kp1_true = float(last_mods.get("kp1_mult", 1.0)) if isinstance(last_mods, dict) else 1.0
+        fsnc_true = float(last_mods.get("Fsnc_mult", 1.0)) if isinstance(last_mods, dict) else 1.0
+        self.kp1_mult_hist.append(kp1_true)
+        self.Fsnc_mult_hist.append(fsnc_true)
+        if fsnc_true > 1.05:
+            zone = "activity"
+        elif kp1_true > 1.05:
+            zone = "stress"
+        else:
+            zone = "normal"
+        self.zone_hist.append(zone)
 
         # Record next observation
         self.time_hist.append(self.time)
         self.BG_hist.append(BG)
         self.CGM_hist.append(CGM)
+        try:
+            self.state_hist.append(self.patient.state.copy())
+        except Exception:
+            self.state_hist.append(self.patient.state)
         self.risk_hist.append(risk)
         self.LBGI_hist.append(LBGI)
         self.HBGI_hist.append(HBGI)
@@ -110,6 +138,7 @@ class T1DSimEnv(object):
             sample_time=self.sample_time,
             patient_name=self.patient.name,
             meal=CHO,
+            param_mods=last_mods,
             patient_state=self.patient.state,
             time=self.time,
             bg=BG,
@@ -129,11 +158,18 @@ class T1DSimEnv(object):
         self.time_hist = [self.scenario.start_time]
         self.BG_hist = [BG]
         self.CGM_hist = [CGM]
+        try:
+            self.state_hist = [self.patient.state.copy()]
+        except Exception:
+            self.state_hist = [self.patient.state]
         self.risk_hist = [risk]
         self.LBGI_hist = [LBGI]
         self.HBGI_hist = [HBGI]
         self.CHO_hist = []
         self.insulin_hist = []
+        self.kp1_mult_hist = []
+        self.Fsnc_mult_hist = []
+        self.zone_hist = []
 
     def reset(self):
         self.patient.reset()
@@ -180,8 +216,21 @@ class T1DSimEnv(object):
         df["CGM"] = pd.Series(self.CGM_hist)
         df["CHO"] = pd.Series(self.CHO_hist)
         df["insulin"] = pd.Series(self.insulin_hist)
+        df["kp1_mult_true"] = pd.Series(self.kp1_mult_hist)
+        df["Fsnc_mult_true"] = pd.Series(self.Fsnc_mult_hist)
+        df["zone_true"] = pd.Series(self.zone_hist)
         df["LBGI"] = pd.Series(self.LBGI_hist)
         df["HBGI"] = pd.Series(self.HBGI_hist)
         df["Risk"] = pd.Series(self.risk_hist)
+        # Patient states (x1..xN) for plot-only figure regeneration.
+        try:
+            import numpy as _np
+
+            _x = _np.asarray(self.state_hist, dtype=float)
+            if _x.ndim == 2 and _x.shape[0] == len(self.time_hist) and _x.shape[1] >= 1:
+                for j in range(_x.shape[1]):
+                    df[f"x{j+1}"] = pd.Series(_x[:, j])
+        except Exception:
+            pass
         df = df.set_index("Time")
         return df

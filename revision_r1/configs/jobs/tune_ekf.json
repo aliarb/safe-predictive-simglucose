@@ -1,0 +1,722 @@
+[
+ {
+  "id": "qd0.05/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.05/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.05
+   },
+   "name": "qd0.05"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.1/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.1
+   },
+   "name": "qd0.1"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.2/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.2
+   },
+   "name": "qd0.2"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "qd0.4/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4
+   },
+   "name": "qd0.4"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ }
+]

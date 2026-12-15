@@ -1,0 +1,1153 @@
+diff --git a/examples/compare_nmpc_for_paper.py b/examples/compare_nmpc_for_paper.py
+index d7be4fd..fe37ecf 100644
+--- a/examples/compare_nmpc_for_paper.py
++++ b/examples/compare_nmpc_for_paper.py
+@@ -17,6 +17,7 @@ import pandas as pd
+ import matplotlib
+ matplotlib.use('Agg')
+ import matplotlib.pyplot as plt
++from matplotlib.patches import Patch
+ import argparse
+ import json
+ import os
+@@ -40,7 +41,7 @@ from simglucose.controller.event_triggered_nmpc import EventTriggeredNMPCControl
+ from simglucose.sensor.cgm import CGMSensor
+ from simglucose.actuator.pump import InsulinPump
+ from simglucose.patient.t1dpatient import T1DPatient
+-from simglucose.simulation.scenario import CustomScenario
++from simglucose.simulation.scenario import CustomScenario, CustomScenarioWithDisturbance
+ from simglucose.simulation.sim_engine import SimObj, sim
+ 
+ def _configure_stdout_for_live_logs() -> None:
+@@ -184,6 +185,15 @@ parser.add_argument(
+     default=32.0,
+     help="Simulation duration in hours (default: 32). Use smaller values for quick checks.",
+ )
++parser.add_argument(
++    "--disturbance-profile",
++    type=str,
++    default="baseline",
++    choices=["baseline", "stress_day", "active_day", "stress_active_32h"],
++    help="Disturbance profile to simulate. 'baseline' uses meals only. "
++    "'stress_day' and 'active_day' add time-varying physiology modifiers (18h recommended). "
++    "'stress_active_32h' combines both stress and activity windows (32h recommended).",
++)
+ 
+ args = parser.parse_args()
+ 
+@@ -231,6 +241,52 @@ os.makedirs(comparison_path, exist_ok=True)
+ # Create custom meal scenario
+ BASE_MEALS = [(7.0, 45), (12.0, 70), (18.0, 80)]  # (hour after start, grams)
+ 
++# Disturbance profiles (meals + stress/exercise parameter modifiers)
++# Stress/exercise are approximated by time-varying parameter scaling in the simulator model:
++# - stress: increase hepatic glucose production (kp1) and reduce insulin action responsiveness (p2u)
++# - exercise/activity: increase glucose utilization baseline (Fsnc) and increase insulin action responsiveness (p2u)
++DISTURBANCE_PROFILES = {
++    "baseline": {
++        "meals": None,  # use BASE_MEALS repeated across days
++        "windows": [],
++        "desc": "baseline meals only",
++    },
++    # 18h: frequent/high meals + stress windows
++    "stress_day": {
++        "meals": [(1.0, 30), (4.0, 60), (7.0, 80), (10.0, 40), (13.0, 70), (16.0, 50)],
++        "windows": [
++            {"start_h": 6.0, "end_h": 12.0, "mods": {"kp1_mult": 1.20, "p2u_mult": 0.85}},
++            {"start_h": 14.0, "end_h": 18.0, "mods": {"kp1_mult": 1.15, "p2u_mult": 0.90}},
++        ],
++        "desc": "stress-heavy day: frequent/high meals + stress-induced ↑EGP and ↓insulin sensitivity",
++    },
++    # 18h: fewer meals + activity windows
++    "active_day": {
++        "meals": [(4.0, 40), (10.0, 60), (16.0, 30)],
++        "windows": [
++            {"start_h": 6.0, "end_h": 8.0, "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
++            {"start_h": 12.0, "end_h": 14.0, "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
++        ],
++        "desc": "activity-heavy day: fewer meals + exercise-induced ↑utilization and ↑insulin sensitivity",
++    },
++    # 32h: combine activity + stress (two types of windows) while keeping baseline meals repeated across days
++    "stress_active_32h": {
++        "meals": None,  # reuse BASE_MEALS repeated across days
++        "windows": [
++            # Day 1 activity blocks
++            {"start_h": 6.0, "end_h": 8.0, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
++            {"start_h": 12.0, "end_h": 14.0, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
++            # Day 1 stress blocks
++            # Move stress window to start right after activity zone 2 (12–14h)
++            {"start_h": 14.0, "end_h": 18.0, "kind": "stress", "mods": {"kp1_mult": 1.20, "p2u_mult": 0.85}},
++            # Day 2 (partial) activity + stress blocks (within 32h)
++            {"start_h": 24.5, "end_h": 26.5, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
++            {"start_h": 28.0, "end_h": 31.5, "kind": "stress", "mods": {"kp1_mult": 1.15, "p2u_mult": 0.90}},
++        ],
++        "desc": "mixed day: baseline meals + combined activity (↑Fsnc, ↑p2u) and stress (↑kp1, ↓p2u) windows",
++    },
++}
++
+ 
+ def _build_meal_scenario(duration_hours: float):
+     """
+@@ -248,8 +304,25 @@ def _build_meal_scenario(duration_hours: float):
+     return scenario_list
+ 
+ 
+-meal_scenario = _build_meal_scenario(SIM_DURATION_HOURS)
+-scenario = CustomScenario(start_time=start_time, scenario=meal_scenario)
++DIST_PROFILE = getattr(args, "disturbance_profile", None) or "baseline"
++if DIST_PROFILE not in DISTURBANCE_PROFILES:
++    DIST_PROFILE = "baseline"
++
++profile = DISTURBANCE_PROFILES[DIST_PROFILE]
++if profile["meals"] is None:
++    meal_scenario = _build_meal_scenario(SIM_DURATION_HOURS)
++else:
++    # No repetition for special 18h experiments unless the user extends duration.
++    meal_scenario = [(float(t_h), int(g)) for t_h, g in profile["meals"] if float(t_h) <= SIM_DURATION_HOURS]
++
++if profile["windows"]:
++    scenario = CustomScenarioWithDisturbance(
++        start_time=start_time,
++        scenario=meal_scenario,
++        disturbance_windows=profile["windows"],
++    )
++else:
++    scenario = CustomScenario(start_time=start_time, scenario=meal_scenario)
+ 
+ # Create patient, sensor, and pump (same for all controllers)
+ patient = T1DPatient.withName('adolescent#001')
+@@ -261,6 +334,7 @@ print(f"  Patient: {patient.name}")
+ print(f"  Duration: {args.duration_hours:.1f} hours")
+ meal_desc = ", ".join([f"{t:.0f}h ({g}g)" for t, g in meal_scenario])
+ print(f"  Meals: {meal_desc}")
++print(f"  Disturbance profile: {DIST_PROFILE} ({profile['desc']})")
+ print(f"  Results will be saved to: {comparison_path}")
+ print("\nNMPC Runtime Settings:")
+ print(f"  Mode: {'FAST' if args.fast else 'DEFAULT'}")
+@@ -268,6 +342,42 @@ print(f"  prediction_horizon={PRED_H} min, control_horizon={CTRL_H} min, ode_tim
+ print(f"  max_iterations={MAX_ITER}, max_optimization_time={MAX_TIME} sec")
+ print("\n" + "=" * 80)
+ 
++# Safety tuning presets (used to make high-disturbance runs more conservative).
++# Goal: reduce time below 70 mg/dL while keeping hyperglycemia controlled.
++IS_HIGH_DISTURBANCE = DIST_PROFILE in {"stress_day", "active_day", "stress_active_32h"}
++
++NMPC_SAFETY_KWARGS = dict(
++    barrier_weight=20.0 if IS_HIGH_DISTURBANCE else 10.0,
++    hypo_penalty_weight=250.0 if IS_HIGH_DISTURBANCE else 100.0,
++    hyper_penalty_weight=25.0 if IS_HIGH_DISTURBANCE else 15.0,
++    insulin_rate_penalty_weight=150.0 if IS_HIGH_DISTURBANCE else 100.0,
++    delta_u_asymmetry=3.0 if IS_HIGH_DISTURBANCE else 2.0,
++    # Gain scheduling (reduce insulin when BG is low; more aggressive when BG is high)
++    pid_schedule=bool(IS_HIGH_DISTURBANCE),
++    pid_low_bg=110.0,
++    pid_high_bg=170.0,
++    pid_P_low=0.0006,
++    pid_I_low=0.000006,
++    pid_D_low=0.0008,
++    pid_P_mid=0.0010,
++    pid_I_mid=0.000010,
++    pid_D_mid=0.0010,
++    pid_P_high=0.0012,
++    pid_I_high=0.000012,
++    pid_D_high=0.0012,
++)
++
++# Event-trigger tuning: earlier hypo prevention; slightly earlier hyper mitigation.
++EVENT_TUNE = dict(
++    hypo_threshold=78.0 if IS_HIGH_DISTURBANCE else 70.0,
++    hyper_threshold=170.0 if IS_HIGH_DISTURBANCE else 180.0,
++    uncertainty_k=1.2 if IS_HIGH_DISTURBANCE else 1.0,
++    suspend_minutes=20.0 if IS_HIGH_DISTURBANCE else float(args.event_suspend_minutes),
++    cooldown_minutes=20.0 if IS_HIGH_DISTURBANCE else float(args.event_cooldown_minutes),
++    bg_trigger=145.0 if IS_HIGH_DISTURBANCE else 155.0,
++    suspend_basal_scale=0.2 if IS_HIGH_DISTURBANCE else 0.0,
++)
++
+ # Dictionary to store all results
+ all_results = {}
+ all_stats = {}
+@@ -315,16 +425,30 @@ controller3 = NMPCController(
+     # Fine-tuned baseline params (center for RL finetuning)
+     q_weight=2.0,
+     r_weight=0.1,
+-    bg_min=70.0,
+-    bg_max=180.0,
+-    barrier_weight=10.0,  # Constraint enforcement weight
++    # For high-disturbance patterns, tighten the internal safety band to add buffer
++    # against leaving the clinical 70--180 mg/dL range due to uncertainty.
++    bg_min=80.0 if IS_HIGH_DISTURBANCE else 70.0,
++    bg_max=170.0 if IS_HIGH_DISTURBANCE else 180.0,
++    barrier_weight=float(NMPC_SAFETY_KWARGS["barrier_weight"]),  # Constraint enforcement weight
+     q_terminal_weight=3.0,
+     r_delta_weight=0.3,
+-    hypo_penalty_weight=100.0,
+-    hyper_penalty_weight=15.0,
++    hypo_penalty_weight=float(NMPC_SAFETY_KWARGS["hypo_penalty_weight"]),
++    hyper_penalty_weight=float(NMPC_SAFETY_KWARGS["hyper_penalty_weight"]),
+     zone_transition_smoothness=5.0,
+-    insulin_rate_penalty_weight=100.0,
+-    delta_u_asymmetry=2.0,
++    insulin_rate_penalty_weight=float(NMPC_SAFETY_KWARGS["insulin_rate_penalty_weight"]),
++    delta_u_asymmetry=float(NMPC_SAFETY_KWARGS["delta_u_asymmetry"]),
++    pid_schedule=bool(NMPC_SAFETY_KWARGS["pid_schedule"]),
++    pid_low_bg=float(NMPC_SAFETY_KWARGS["pid_low_bg"]),
++    pid_high_bg=float(NMPC_SAFETY_KWARGS["pid_high_bg"]),
++    pid_P_low=float(NMPC_SAFETY_KWARGS["pid_P_low"]),
++    pid_I_low=float(NMPC_SAFETY_KWARGS["pid_I_low"]),
++    pid_D_low=float(NMPC_SAFETY_KWARGS["pid_D_low"]),
++    pid_P_mid=float(NMPC_SAFETY_KWARGS["pid_P_mid"]),
++    pid_I_mid=float(NMPC_SAFETY_KWARGS["pid_I_mid"]),
++    pid_D_mid=float(NMPC_SAFETY_KWARGS["pid_D_mid"]),
++    pid_P_high=float(NMPC_SAFETY_KWARGS["pid_P_high"]),
++    pid_I_high=float(NMPC_SAFETY_KWARGS["pid_I_high"]),
++    pid_D_high=float(NMPC_SAFETY_KWARGS["pid_D_high"]),
+     verbose=False
+ )
+ _apply_nmpc_caps(controller3)
+@@ -384,16 +508,16 @@ if args.include_event_triggered:
+         use_optimization=bool(args.nmpc_use_optimization),
+         q_weight=2.0,
+         r_weight=0.1,
+-        bg_min=70.0,
+-        bg_max=180.0,
+-        barrier_weight=10.0,
++        bg_min=float(getattr(controller3, "bg_min", 70.0)),
++        bg_max=float(getattr(controller3, "bg_max", 180.0)),
++        barrier_weight=float(getattr(controller3, "barrier_weight", 10.0)),
+         q_terminal_weight=3.0,
+         r_delta_weight=0.3,
+-        hypo_penalty_weight=100.0,
+-        hyper_penalty_weight=15.0,
++        hypo_penalty_weight=float(getattr(controller3, "hypo_penalty_weight", 100.0)),
++        hyper_penalty_weight=float(getattr(controller3, "hyper_penalty_weight", 15.0)),
+         zone_transition_smoothness=5.0,
+-        insulin_rate_penalty_weight=100.0,
+-        delta_u_asymmetry=2.0,
++        insulin_rate_penalty_weight=float(getattr(controller3, "insulin_rate_penalty_weight", 100.0)),
++        delta_u_asymmetry=float(getattr(controller3, "delta_u_asymmetry", 2.0)),
+         # Use the same supervisor PID gains/schedule as the baseline Safe-NMPC for fair comparison
+         pid_P=float(getattr(controller3, "pid_P", 0.001)),
+         pid_I=float(getattr(controller3, "pid_I", 0.00001)),
+@@ -416,14 +540,16 @@ if args.include_event_triggered:
+     controller5 = EventTriggeredNMPCController(
+         base5,
+         target_bg=140.0,
+-        hypo_threshold=70.0,
+-        hyper_threshold=180.0,
++        hypo_threshold=float(EVENT_TUNE["hypo_threshold"]),
++        hyper_threshold=float(EVENT_TUNE["hyper_threshold"]),
+         prediction_horizon_minutes=30.0,
+         pulse_max_u_per_min=float(args.event_pulse_max),
+         pulse_minutes=float(args.event_pulse_minutes),
+-        cooldown_minutes=float(args.event_cooldown_minutes),
+-        suspend_minutes=float(args.event_suspend_minutes),
+-        uncertainty_k=1.0,
++        cooldown_minutes=float(EVENT_TUNE["cooldown_minutes"]),
++        suspend_minutes=float(EVENT_TUNE["suspend_minutes"]),
++        suspend_basal_scale=float(EVENT_TUNE["suspend_basal_scale"]),
++        uncertainty_k=float(EVENT_TUNE["uncertainty_k"]),
++        bg_trigger=float(EVENT_TUNE["bg_trigger"]),
+         verbose=False,  # keep compare output clean; debug columns are still saved in CSV
+     )
+     sim_obj5 = SimObj(env5, controller5, SIM_DURATION, animate=False, path=comparison_path)
+@@ -1160,16 +1286,16 @@ try:
+                     use_optimization=bool(args.nmpc_use_optimization),
+                     q_weight=2.0,
+                     r_weight=0.1,
+-                    bg_min=70.0,
+-                    bg_max=180.0,
+-                    barrier_weight=10.0,
++                    bg_min=float(getattr(controller3, "bg_min", 70.0)),
++                    bg_max=float(getattr(controller3, "bg_max", 180.0)),
++                    barrier_weight=float(getattr(controller3, "barrier_weight", 10.0)),
+                     q_terminal_weight=3.0,
+                     r_delta_weight=0.3,
+-                    hypo_penalty_weight=100.0,
+-                    hyper_penalty_weight=15.0,
++                    hypo_penalty_weight=float(getattr(controller3, "hypo_penalty_weight", 100.0)),
++                    hyper_penalty_weight=float(getattr(controller3, "hyper_penalty_weight", 15.0)),
+                     zone_transition_smoothness=5.0,
+-                    insulin_rate_penalty_weight=100.0,
+-                    delta_u_asymmetry=2.0,
++                    insulin_rate_penalty_weight=float(getattr(controller3, "insulin_rate_penalty_weight", 100.0)),
++                    delta_u_asymmetry=float(getattr(controller3, "delta_u_asymmetry", 2.0)),
+                     pid_P=float(getattr(controller3, "pid_P", 0.001)),
+                     pid_I=float(getattr(controller3, "pid_I", 0.00001)),
+                     pid_D=float(getattr(controller3, "pid_D", 0.001)),
+@@ -1191,26 +1317,30 @@ try:
+                 return EventTriggeredNMPCController(
+                     base,
+                     target_bg=140.0,
+-                    hypo_threshold=70.0,
+-                    hyper_threshold=180.0,
++                    hypo_threshold=float(EVENT_TUNE["hypo_threshold"]),
++                    hyper_threshold=float(EVENT_TUNE["hyper_threshold"]),
+                     prediction_horizon_minutes=30.0,
+                     pulse_max_u_per_min=float(args.event_pulse_max),
+                     pulse_minutes=float(args.event_pulse_minutes),
+-                    cooldown_minutes=float(args.event_cooldown_minutes),
+-                    suspend_minutes=float(args.event_suspend_minutes),
+-                    uncertainty_k=1.0,
++                    cooldown_minutes=float(EVENT_TUNE["cooldown_minutes"]),
++                    suspend_minutes=float(EVENT_TUNE["suspend_minutes"]),
++                    suspend_basal_scale=float(EVENT_TUNE["suspend_basal_scale"]),
++                    uncertainty_k=float(EVENT_TUNE["uncertainty_k"]),
++                    bg_trigger=float(EVENT_TUNE["bg_trigger"]),
+                     verbose=False,
+                 )
+             raise ValueError(f"Unknown controller name: {name}")
+ 
++        # Build per-method history from the already-simulated results.
++        # The env saves patient states (x1..xN) into the result dataframe, which allows
++        # regenerating figures from CSV later without rerunning simulations.
+         per_method = {}
+         for name in _included:
+-            _p_int = T1DPatient.withName(patient.name)
+-            _s_int = CGMSensor.withName("Dexcom", seed=1)
+-            _pump_int = InsulinPump.withName("Insulet")
+-            _env_int = T1DSimEnv(_p_int, _s_int, _pump_int, scenario)
+-            _ctrl = _make_controller(name)
+-            df_hist, state_df = _run_with_state_history(_env_int, _ctrl, SIM_DURATION)
++            df_hist = all_results.get(name, None)
++            if df_hist is None:
++                continue
++            state_cols = [c for c in df_hist.columns if isinstance(c, str) and c.startswith("x") and c[1:].isdigit()]
++            state_df = df_hist[state_cols].copy() if state_cols else pd.DataFrame(index=df_hist.index)
+             per_method[name] = (df_hist, state_df)
+ 
+         # Use a common time axis (hours) from the first method
+@@ -1244,6 +1374,20 @@ try:
+ 
+         # (a) Meal/disturbance profiles
+         axa.stem(meal_t, meal_g, basefmt=" ", linefmt="k--", markerfmt="ko")
++        # Overlay stress/exercise windows as light shading when present.
++        if profile.get("windows"):
++            for w in profile["windows"]:
++                kind = str(w.get("kind", "disturbance")).lower()
++                if kind == "activity":
++                    color = "#1f77b4"  # matplotlib blue
++                    alpha = 0.10
++                elif kind == "stress":
++                    color = "gray"
++                    alpha = 0.12
++                else:
++                    color = "gray"
++                    alpha = 0.10
++                axa.axvspan(float(w["start_h"]), float(w["end_h"]), color=color, alpha=alpha, zorder=0)
+         axa.set_title("(a) Meal / Disturbance Profile", fontweight="bold")
+         axa.set_ylabel("CHO (g)", fontweight="bold")
+         axa.set_xlim(0, SIM_DURATION_HOURS)
+@@ -1253,7 +1397,7 @@ try:
+         _display_name = {
+             BB_LABEL: "Ideal patient",
+             "Safe-NMPC": "NMPC",
+-            "Safe-NMPC (Event-Triggered)": "PEPC",
++            "Safe-NMPC (Event-Triggered)": "Proposed",
+         }
+ 
+         # (b) BG regulation under disturbances (same style as controller_comparison ax1)
+@@ -1275,7 +1419,7 @@ try:
+         axb.axhspan(70, 140, alpha=0.12, color="green", label="_nolegend_")
+         axb.axhspan(140, 180, alpha=0.12, color="orange", label="_nolegend_")
+         axb.axhspan(180, 1000, alpha=0.10, color="red", label="_nolegend_")
+-        axb.axhline(140, color="black", linestyle="--", linewidth=1, alpha=0.5, label="Target (140 mg/dL)")
++        axb.axhline(140, color="black", linestyle="--", linewidth=1, alpha=0.5, label="_nolegend_")
+         for i, mt in enumerate(meal_times):
+             axb.axvline(mt, color=meal_colors[i % len(meal_colors)], linestyle="--", linewidth=2, alpha=0.7, zorder=0)
+         axb.set_title("(b) BG Regulation Under Disturbances", fontweight="bold")
+@@ -1338,7 +1482,16 @@ try:
+             df_hist, _state_df = per_method[name]
+             th = (df_hist.index - t0).total_seconds() / 3600.0
+             linestyle = "--" if name == "Safe-NMPC (RL-Tuned)" else "-"
+-            axe.plot(th, _state_df["x6"].to_numpy(), color=colors[name], linewidth=2, alpha=0.85, linestyle=linestyle, label=_display_name.get(name, name))
++            if "x6" in _state_df.columns:
++                axe.plot(
++                    th,
++                    _state_df["x6"].to_numpy(),
++                    color=colors[name],
++                    linewidth=2,
++                    alpha=0.85,
++                    linestyle=linestyle,
++                    label=_display_name.get(name, name),
++                )
+         axe.set_title("(e) Internal State: Insulin Action $X$", fontweight="bold")
+         axe.set_ylabel("$X$ (a.u.)", fontweight="bold")
+         axe.grid(True, alpha=0.3, linestyle="--")
+@@ -1357,25 +1510,50 @@ try:
+         axf.grid(True, alpha=0.3, linestyle="--")
+         # Use one shared legend only (placed above panel a).
+ 
+-        # Single-line legend attached to the top of panel (a)
++        # Legends: place at the top-left of panel (b), split controller legend into 2 lines.
+         handles, labels = axb.get_legend_handles_labels()
+         if handles:
+-            axa.legend(
++            ncol = max(1, int(np.ceil(len(labels) / 2.0)))
++            ctrl_leg = axb.legend(
+                 handles,
+                 labels,
+-                loc="lower center",
+-                bbox_to_anchor=(0.5, 1.22),
+-                ncol=len(labels),
++                loc="upper left",
++                bbox_to_anchor=(0.01, 0.99),
++                ncol=ncol,
+                 frameon=True,
+                 fancybox=True,
+                 shadow=False,
+-                borderaxespad=0.0,
+-                fontsize=11,
++                borderaxespad=0.2,
++                fontsize=10,
++            )
++            axb.add_artist(ctrl_leg)
++
++        # Disturbance legend (if applicable): also in panel (b), under the controller legend.
++        if profile.get("windows"):
++            kinds = {str(w.get("kind", "disturbance")).lower() for w in profile["windows"]}
++
++            dist_handles = [Patch(facecolor="white", edgecolor="gray", linewidth=1.0, label="Normal")]
++            if "stress" in kinds:
++                dist_handles.append(Patch(facecolor="gray", alpha=0.12, edgecolor="gray", linewidth=1.0, label="Stress"))
++            if "activity" in kinds:
++                dist_handles.append(
++                    Patch(facecolor="#1f77b4", alpha=0.10, edgecolor="#1f77b4", linewidth=1.0, label="Activity")
++                )
++
++            dist_leg = axb.legend(
++                handles=dist_handles,
++                loc="upper left",
++                bbox_to_anchor=(0.01, 0.80),
++                ncol=len(dist_handles),
++                frameon=True,
++                fancybox=True,
++                fontsize=9,
++                borderaxespad=0.2,
+             )
++            axb.add_artist(dist_leg)
+ 
+         # Remove global title and reduce top whitespace.
+-        # Keep room only for the legend above (a).
+-        fig6.tight_layout(rect=[0.02, 0.02, 0.98, 0.94])
++        fig6.tight_layout(rect=[0.02, 0.02, 0.98, 0.98])
+ 
+         fig6_png = os.path.join(comparison_path, "nmpc_multiday_6panel.png")
+         fig6.savefig(fig6_png, dpi=300, bbox_inches="tight", facecolor="white", edgecolor="none")
+diff --git a/examples/plot_gp_uncertainty_small.py b/examples/plot_gp_uncertainty_small.py
+index e98a6ec..d6c0515 100644
+--- a/examples/plot_gp_uncertainty_small.py
++++ b/examples/plot_gp_uncertainty_small.py
+@@ -18,6 +18,8 @@ import pandas as pd
+ import matplotlib
+ 
+ matplotlib.use("Agg")
++matplotlib.rcParams['pdf.fonttype'] = 42
++matplotlib.rcParams['ps.fonttype'] = 42
+ import matplotlib.pyplot as plt
+ 
+ 
+diff --git a/simglucose/controller/event_triggered_nmpc.py b/simglucose/controller/event_triggered_nmpc.py
+index 21c4bba..168d571 100644
+--- a/simglucose/controller/event_triggered_nmpc.py
++++ b/simglucose/controller/event_triggered_nmpc.py
+@@ -21,6 +21,7 @@ from typing import Optional, Sequence, Tuple
+ import numpy as np
+ 
+ from .base import Action, Controller
++from .disturbance_estimator import DisturbanceEstimator
+ 
+ 
+ def _rbf_kernel(x1: np.ndarray, x2: np.ndarray, *, lengthscale: float, variance: float) -> np.ndarray:
+@@ -211,9 +212,15 @@ class EventTriggeredNMPCController(Controller):
+         pulse_minutes: float = 5.0,
+         cooldown_minutes: float = 30.0,
+         suspend_minutes: float = 15.0,
++        # When suspending due to predicted hypoglycemia, optionally keep a small fraction
++        # of the base basal rate (helps avoid rebound hyperglycemia).
++        suspend_basal_scale: float = 0.0,
+         uncertainty_k: float = 1.0,
+         verbose: bool = True,
+         forecaster: Optional[DualMemoryBGForecaster] = None,
++        # Optional online disturbance inference (stress/activity) from residuals.
++        use_disturbance_estimator: bool = True,
++        disturbance_estimator: Optional[DisturbanceEstimator] = None,
+     ):
+         super().__init__(init_state=np.zeros(1))
+         self.base = base
+@@ -235,9 +242,14 @@ class EventTriggeredNMPCController(Controller):
+         self.pulse_minutes = float(pulse_minutes)
+         self.cooldown_minutes = float(cooldown_minutes)
+         self.suspend_minutes = float(suspend_minutes)
++        self.suspend_basal_scale = float(suspend_basal_scale)
+         self.uncertainty_k = float(uncertainty_k)
+         self.verbose = bool(verbose)
+         self.forecaster = forecaster if forecaster is not None else DualMemoryBGForecaster()
++        self.use_disturbance_estimator = bool(use_disturbance_estimator)
++        self.disturbance_estimator = disturbance_estimator if disturbance_estimator is not None else DisturbanceEstimator()
++
++        self._last_action: Optional[Action] = None
+ 
+         self._cooldown_steps = 0
+         self._pulse_steps = 0
+@@ -268,6 +280,10 @@ class EventTriggeredNMPCController(Controller):
+         self._dbg_meal_rate: list[float] = []
+         self._dbg_in_postmeal: list[int] = []
+         self._dbg_hyper_pulses_since_meal: list[int] = []
++        self._dbg_kp1_hat: list[float] = []
++        self._dbg_fsnc_hat: list[float] = []
++        self._dbg_kp1_std: list[float] = []
++        self._dbg_fsnc_std: list[float] = []
+ 
+         # Short observed history for derivative estimation (time, BG)
+         self._obs_time: list[datetime] = []
+@@ -302,10 +318,15 @@ class EventTriggeredNMPCController(Controller):
+         self._dbg_meal_rate.clear()
+         self._dbg_in_postmeal.clear()
+         self._dbg_hyper_pulses_since_meal.clear()
++        self._dbg_kp1_hat.clear()
++        self._dbg_fsnc_hat.clear()
++        self._dbg_kp1_std.clear()
++        self._dbg_fsnc_std.clear()
+         self._obs_time.clear()
+         self._obs_bg.clear()
+         self._last_meal_time = None
+         self._hyper_pulses_since_meal = 0
++        self._last_action = None
+         try:
+             self.base.reset()
+         except Exception:
+@@ -337,6 +358,10 @@ class EventTriggeredNMPCController(Controller):
+         meal_rate_g_per_min: float,
+         in_postmeal: int,
+         hyper_pulses_since_meal: int,
++        kp1_hat: float = 1.0,
++        kp1_std: float = 0.20,
++        fsnc_hat: float = 1.0,
++        fsnc_std: float = 0.20,
+     ) -> None:
+         if not isinstance(t_now, datetime):
+             return
+@@ -360,6 +385,10 @@ class EventTriggeredNMPCController(Controller):
+         self._dbg_meal_rate.append(float(meal_rate_g_per_min))
+         self._dbg_in_postmeal.append(int(in_postmeal))
+         self._dbg_hyper_pulses_since_meal.append(int(hyper_pulses_since_meal))
++        self._dbg_kp1_hat.append(float(kp1_hat))
++        self._dbg_kp1_std.append(float(kp1_std))
++        self._dbg_fsnc_hat.append(float(fsnc_hat))
++        self._dbg_fsnc_std.append(float(fsnc_std))
+ 
+     def get_debug_df(self):
+         """Return a pandas DataFrame indexed by Time with trigger diagnostics."""
+@@ -388,6 +417,10 @@ class EventTriggeredNMPCController(Controller):
+                 "meal_rate": self._dbg_meal_rate,
+                 "in_postmeal": self._dbg_in_postmeal,
+                 "hyper_pulses_since_meal": self._dbg_hyper_pulses_since_meal,
++                "kp1_mult_hat": self._dbg_kp1_hat,
++                "kp1_mult_std": self._dbg_kp1_std,
++                "Fsnc_mult_hat": self._dbg_fsnc_hat,
++                "Fsnc_mult_std": self._dbg_fsnc_std,
+             },
+             index=pd.to_datetime(self._dbg_time),
+         )
+@@ -395,7 +428,6 @@ class EventTriggeredNMPCController(Controller):
+         return df
+ 
+     def policy(self, observation, reward, done, **info):
+-        base_action = self.base.policy(observation, reward, done, **info)
+         sample_time = float(info.get("sample_time", 5))
+ 
+         t_now = info.get("time", None)
+@@ -445,6 +477,46 @@ class EventTriggeredNMPCController(Controller):
+                     d2_obs = float(d2[-1])
+                     d3_obs = float(d3[-1])
+ 
++        # Default estimator outputs
++        kp1_hat, kp1_std, fsnc_hat, fsnc_std = 1.0, 0.20, 1.0, 0.20
++
++        # Use GP mean slope near-term as a lightweight "model slope" for residual computation.
++        d1_model = float("nan")
++        if isinstance(t_now, datetime):
++            future_grid_all = np.arange(0.0, self.prediction_horizon_minutes + 1e-9, 5.0)
++            mu_all, sig_all = self.forecaster.predict(t_now, future_grid_all)
++            mu_all = np.asarray(mu_all, dtype=float)
++            if mu_all.size >= 2 and np.isfinite(mu_all[0]) and np.isfinite(bg_now_f):
++                # Bias-correct so mu(0) aligns to current BG
++                delta = float(np.clip(bg_now_f - mu_all[0], -40.0, 40.0))
++                mu_all = mu_all + delta
++            if mu_all.size >= 2 and np.all(np.isfinite(mu_all[:2])):
++                d1_model = float((mu_all[1] - mu_all[0]) / 5.0)  # mg/dL/min
++
++            # Update estimator using previous delivered insulin (from last action) to avoid double-updating base PID.
++            insulin_prev = 0.0
++            if isinstance(self._last_action, Action):
++                insulin_prev = float(getattr(self._last_action, "basal", 0.0)) + float(getattr(self._last_action, "bolus", 0.0))
++
++            if self.use_disturbance_estimator and np.isfinite(d1_obs) and np.isfinite(d1_model) and np.isfinite(bg_now_f):
++                try:
++                    self.disturbance_estimator.update(
++                        t_now=t_now,
++                        bg_now=float(bg_now_f),
++                        d1_obs=float(d1_obs),
++                        d1_model=float(d1_model),
++                        insulin_u_per_min=float(insulin_prev),
++                        meal_g_per_min=float(meal_rate_f),
++                    )
++                    kp1_hat, kp1_std, fsnc_hat, fsnc_std = self.disturbance_estimator.get()
++                except Exception:
++                    pass
++
++        # Feed estimated modifiers to the base controller (model/safety checks) instead of any true env modifiers.
++        info_mod = dict(info)
++        info_mod["param_mods"] = {"kp1_mult": float(kp1_hat), "Fsnc_mult": float(fsnc_hat)}
++        base_action = self.base.policy(observation, reward, done, **info_mod)
++
+         # timers
+         if self._cooldown_steps > 0:
+             self._cooldown_steps -= 1
+@@ -467,7 +539,19 @@ class EventTriggeredNMPCController(Controller):
+         # observed derivatives
+         # (already computed above; keep as-is)
+ 
++        # Adaptive thresholds based on inferred disturbance:
++        # - activity (Fsnc_hat>1): raise hypo threshold and be more conservative
++        # - stress (kp1_hat>1): lower hyper threshold and trigger earlier
++        hypo_thr = float(self.hypo_threshold)
++        hyper_thr = float(self.hyper_threshold)
++        bg_trigger = float(self.bg_trigger)
++        if self.use_disturbance_estimator:
++            hypo_thr = float(np.clip(hypo_thr + 12.0 * max(0.0, fsnc_hat - 1.0), 70.0, 95.0))
++            hyper_thr = float(np.clip(hyper_thr - 15.0 * max(0.0, kp1_hat - 1.0), 150.0, 180.0))
++            bg_trigger = float(np.clip(bg_trigger - 10.0 * max(0.0, kp1_hat - 1.0), 140.0, 160.0))
++
+         if self._suspend_steps > 0:
++            bas = float(getattr(base_action, "basal", 0.0))
+             self._append_debug(
+                 t_now,
+                 bg_now=bg_now_f,
+@@ -489,8 +573,15 @@ class EventTriggeredNMPCController(Controller):
+                 meal_rate_g_per_min=meal_rate_f,
+                 in_postmeal=int(in_postmeal),
+                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                kp1_hat=kp1_hat,
++                kp1_std=kp1_std,
++                fsnc_hat=fsnc_hat,
++                fsnc_std=fsnc_std,
+             )
+-            return Action(basal=0.0, bolus=0.0)
++            # Keep a small fraction of basal if configured; never deliver extra bolus during suspend.
++            out = Action(basal=bas * float(self.suspend_basal_scale), bolus=0.0)
++            self._last_action = out
++            return out
+ 
+         if self._pulse_steps > 0:
+             bol = float(getattr(base_action, "bolus", 0.0))
+@@ -516,8 +607,14 @@ class EventTriggeredNMPCController(Controller):
+                 meal_rate_g_per_min=meal_rate_f,
+                 in_postmeal=int(in_postmeal),
+                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                kp1_hat=kp1_hat,
++                kp1_std=kp1_std,
++                fsnc_hat=fsnc_hat,
++                fsnc_std=fsnc_std,
+             )
+-            return Action(basal=bas, bolus=bol + float(self._active_pulse_u_per_min))
++            out = Action(basal=bas, bolus=bol + float(self._active_pulse_u_per_min))
++            self._last_action = out
++            return out
+ 
+         if not isinstance(t_now, datetime):
+             self._append_debug(
+@@ -541,12 +638,18 @@ class EventTriggeredNMPCController(Controller):
+                 meal_rate_g_per_min=meal_rate_f,
+                 in_postmeal=int(in_postmeal),
+                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                kp1_hat=kp1_hat,
++                kp1_std=kp1_std,
++                fsnc_hat=fsnc_hat,
++                fsnc_std=fsnc_std,
+             )
++            self._last_action = base_action
+             return base_action
+ 
+         # Forecast on a fixed grid (minutes ahead).
+         # Include 0 min so we can calibrate the GP mean to the currently observed BG
+         # (prevents biased envelopes that drift away from the real trace late in long runs).
++        # (mu_all/sig_all computed above if t_now was valid; recompute for clarity if missing)
+         future_grid_all = np.arange(0.0, self.prediction_horizon_minutes + 1e-9, 5.0)
+         mu_all, sig_all = self.forecaster.predict(t_now, future_grid_all)
+ 
+@@ -587,13 +690,13 @@ class EventTriggeredNMPCController(Controller):
+             d3_mu_max = float(np.max(d3))
+             d3_mu_min = float(np.min(d3))
+ 
+-        if pred_low < self.hypo_threshold:
++        if pred_low < hypo_thr:
+             self._suspend_steps = self._steps(self.suspend_minutes, sample_time)
+             self._cooldown_steps = self._steps(self.cooldown_minutes, sample_time)
+             if self.verbose:
+                 print(
+                     f"[EventTriggered] SUSPEND for {self.suspend_minutes:.0f} min "
+-                    f"(min lower={pred_low:.1f} < {self.hypo_threshold:.1f})",
++                    f"(min lower={pred_low:.1f} < {hypo_thr:.1f})",
+                     flush=True,
+                 )
+             self._append_debug(
+@@ -617,15 +720,22 @@ class EventTriggeredNMPCController(Controller):
+                 meal_rate_g_per_min=meal_rate_f,
+                 in_postmeal=int(in_postmeal),
+                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                kp1_hat=kp1_hat,
++                kp1_std=kp1_std,
++                fsnc_hat=fsnc_hat,
++                fsnc_std=fsnc_std,
+             )
+-            return Action(basal=0.0, bolus=0.0)
++            bas = float(getattr(base_action, "basal", 0.0))
++            out = Action(basal=bas * float(self.suspend_basal_scale), bolus=0.0)
++            self._last_action = out
++            return out
+ 
+         # Hyper trigger:
+         # - either classic "confident hyper" (upper bound crosses hyper_threshold),
+         # - OR early-rise anticipation based on current BG + positive slope/acceleration.
+         early_rise_pred = (
+             np.isfinite(bg_now_f)
+-            and (bg_now_f >= self.bg_trigger)
++            and (bg_now_f >= bg_trigger)
+             and (np.isfinite(d1_mu_max) and d1_mu_max >= self.slope_trigger)
+         ) or (
+             np.isfinite(d2_mu_max) and d2_mu_max >= self.accel_trigger and np.isfinite(d1_mu_max) and d1_mu_max > 0.0
+@@ -646,7 +756,7 @@ class EventTriggeredNMPCController(Controller):
+         )
+ 
+         early_rise = early_rise_pred or early_rise_obs
+-        confident_hyper = pred_high > self.hyper_threshold
++        confident_hyper = pred_high > hyper_thr
+ 
+         if self._cooldown_steps <= 0 and (confident_hyper or early_rise):
+             # Hard limit: avoid >2 hyper pulses per meal window (prevents late 3rd pulse that can crash BG)
+@@ -683,7 +793,7 @@ class EventTriggeredNMPCController(Controller):
+             safety_margin = 10.0  # mg/dL margin above hypo_threshold
+             accel_limit = -0.20   # mg/dL/min^2 (heuristic conservative)
+             jerk_limit = -0.03    # mg/dL/min^3
+-            if (pred_low < (self.hypo_threshold + safety_margin)) or (np.isfinite(d2_mu_min) and d2_mu_min < accel_limit) or (np.isfinite(d3_mu_min) and d3_mu_min < jerk_limit):
++            if (pred_low < (hypo_thr + safety_margin)) or (np.isfinite(d2_mu_min) and d2_mu_min < accel_limit) or (np.isfinite(d3_mu_min) and d3_mu_min < jerk_limit):
+                 self._append_debug(
+                     t_now,
+                     bg_now=bg_now_f,
+@@ -705,6 +815,10 @@ class EventTriggeredNMPCController(Controller):
+                     meal_rate_g_per_min=meal_rate_f,
+                     in_postmeal=int(in_postmeal),
+                     hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                    kp1_hat=kp1_hat,
++                    kp1_std=kp1_std,
++                    fsnc_hat=fsnc_hat,
++                    fsnc_std=fsnc_std,
+                 )
+                 return base_action
+ 
+@@ -765,8 +879,14 @@ class EventTriggeredNMPCController(Controller):
+                     meal_rate_g_per_min=meal_rate_f,
+                     in_postmeal=int(in_postmeal),
+                     hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++                    kp1_hat=kp1_hat,
++                    kp1_std=kp1_std,
++                    fsnc_hat=fsnc_hat,
++                    fsnc_std=fsnc_std,
+                 )
+-                return Action(basal=bas, bolus=bol + pulse)
++                out = Action(basal=bas, bolus=bol + pulse)
++                self._last_action = out
++                return out
+ 
+         self._append_debug(
+             t_now,
+@@ -789,6 +909,11 @@ class EventTriggeredNMPCController(Controller):
+             meal_rate_g_per_min=meal_rate_f,
+             in_postmeal=int(in_postmeal),
+             hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
++            kp1_hat=kp1_hat,
++            kp1_std=kp1_std,
++            fsnc_hat=fsnc_hat,
++            fsnc_std=fsnc_std,
+         )
++        self._last_action = base_action
+         return base_action
+ 
+diff --git a/simglucose/controller/nmpc_ctrller.py b/simglucose/controller/nmpc_ctrller.py
+index f3080ae..efd7c05 100644
+--- a/simglucose/controller/nmpc_ctrller.py
++++ b/simglucose/controller/nmpc_ctrller.py
+@@ -273,6 +273,7 @@ class NMPCController(Controller):
+         env_sample_time = info.get('sample_time', self.sample_time)
+         meal = info.get('meal', 0.0)  # g/min
+         current_bg = info.get('bg', observation.CGM)
++        param_mods = info.get("param_mods", {}) or {}
+         
+         # Load patient parameters if not already loaded
+         if self.patient_params is None and patient_name is not None:
+@@ -290,7 +291,8 @@ class NMPCController(Controller):
+                 cgm_reading=observation.CGM,
+                 meal=meal,
+                 sample_time=env_sample_time,
+-                patient_name=patient_name
++                patient_name=patient_name,
++                param_mods=param_mods,
+             )
+         except Exception as e:
+             logger.error(f"NMPC solver failed: {e}")
+@@ -306,7 +308,8 @@ class NMPCController(Controller):
+                      cgm_reading: float,
+                      meal: float,
+                      sample_time: float,
+-                     patient_name: Optional[str] = None) -> Action:
++                     patient_name: Optional[str] = None,
++                     param_mods: Optional[Dict[str, Any]] = None) -> Action:
+         """
+         Solve NMPC using HYBRID approach: NMPC optimization with PID warm start.
+         
+@@ -399,7 +402,8 @@ class NMPCController(Controller):
+                 'patient_name': patient_name,
+                 'last_Qsto': current_state[0] + current_state[1] if current_state is not None else 0,
+                 'last_foodtaken': 0,
+-                'u_prev': u_prev
++                'u_prev': u_prev,
++                'param_mods': param_mods or {},
+             }
+ 
+             try:
+@@ -472,7 +476,8 @@ class NMPCController(Controller):
+             insulin_rate=optimal_insulin_rate,
+             meal=meal,
+             sample_time=sample_time,
+-            patient_name=patient_name
++            patient_name=patient_name,
++            param_mods=param_mods,
+         )
+         
+         # Step 4: If NMPC solution is safe, use it directly
+@@ -497,7 +502,8 @@ class NMPCController(Controller):
+             sample_time=sample_time,
+             patient_name=patient_name,
+             worst_case_bg_min=worst_case_bg_min,
+-            worst_case_bg_max=worst_case_bg_max
++            worst_case_bg_max=worst_case_bg_max,
++            param_mods=param_mods,
+         )
+         
+         # Store safe rate for next iteration
+@@ -517,7 +523,8 @@ class NMPCController(Controller):
+                                   insulin_rate: float,
+                                   meal: float,
+                                   sample_time: float,
+-                                  patient_name: Optional[str] = None) -> tuple:
++                                  patient_name: Optional[str] = None,
++                                  param_mods: Optional[Dict[str, Any]] = None) -> tuple:
+         """
+         Check if insulin rate is safe in worst-case scenarios.
+         
+@@ -630,7 +637,8 @@ class NMPCController(Controller):
+             'patient_name': patient_name,
+             'last_Qsto': current_state[0] + current_state[1] if current_state is not None else 0,
+             'last_foodtaken': 0,
+-            'u_prev': insulin_rate
++            'u_prev': insulin_rate,
++            'param_mods': param_mods or {},
+         }
+         
+         # Check each worst-case scenario
+@@ -850,7 +858,8 @@ class NMPCController(Controller):
+                               sample_time: float,
+                               patient_name: Optional[str] = None,
+                               worst_case_bg_min: float = None,
+-                              worst_case_bg_max: float = None) -> float:
++                              worst_case_bg_max: float = None,
++                              param_mods: Optional[Dict[str, Any]] = None) -> float:
+         """
+         Find minimal adjustment to PID output to ensure safety.
+         
+@@ -913,7 +922,8 @@ class NMPCController(Controller):
+                 insulin_rate=test_insulin,
+                 meal=meal,
+                 sample_time=sample_time,
+-                patient_name=patient_name
++                patient_name=patient_name,
++                param_mods=param_mods,
+             )
+             
+             if is_safe:
+@@ -936,7 +946,8 @@ class NMPCController(Controller):
+             insulin_rate=safe_insulin_rate,
+             meal=meal,
+             sample_time=sample_time,
+-            patient_name=patient_name
++            patient_name=patient_name,
++            param_mods=param_mods,
+         )
+         
+         if not is_safe_final:
+@@ -1659,6 +1670,32 @@ class NMPCController(Controller):
+         
+         last_Qsto = other.get('last_Qsto', x[0] + x[1])
+         last_foodtaken = other.get('last_foodtaken', 0)
++
++        # Apply optional time-varying disturbance modifiers (stress/activity) if provided.
++        # Format matches T1DPatient.step(param_mods=...):
++        # - "<param>_mult": multiply (e.g., "kp1_mult": 1.2)
++        # - "<param>_add": add (e.g., "Fsnc_add": 0.1)
++        # - "<param>": set directly
++        param_mods = other.get("param_mods", None)
++        if param_mods and (not isinstance(params, dict)):
++            try:
++                params = params.copy()
++                for k, v in dict(param_mods).items():
++                    if v is None:
++                        continue
++                    if k.endswith("_mult"):
++                        base = k[: -len("_mult")]
++                        if base in params.index:
++                            params[base] = float(params[base]) * float(v)
++                    elif k.endswith("_add"):
++                        base = k[: -len("_add")]
++                        if base in params.index:
++                            params[base] = float(params[base]) + float(v)
++                    else:
++                        if k in params.index:
++                            params[k] = float(v)
++            except Exception:
++                pass
+         
+         # Check for NaN in state before patient model
+         if not np.all(np.isfinite(x)):
+diff --git a/simglucose/patient/t1dpatient.py b/simglucose/patient/t1dpatient.py
+index de75c92..06e9646 100644
+--- a/simglucose/patient/t1dpatient.py
++++ b/simglucose/patient/t1dpatient.py
+@@ -75,7 +75,7 @@ class T1DPatient(Patient):
+     def sample_time(self):
+         return self.SAMPLE_TIME
+ 
+-    def step(self, action):
++    def step(self, action, param_mods=None):
+         # Convert announcing meal to the meal amount to eat at the moment
+         to_eat = self._announce_meal(action.CHO)
+         action = action._replace(CHO=to_eat)
+@@ -102,9 +102,30 @@ class T1DPatient(Patient):
+         self._last_action = action
+ 
+         # ODE solver
+-        self._odesolver.set_f_params(
+-            action, self._params, self._last_Qsto, self._last_foodtaken
+-        )
++        params = self._params
++        if param_mods:
++            # Apply simple time-varying parameter modifiers (e.g., stress/exercise).
++            # Supported keys:
++            # - "<param>_mult": multiply parameter value (e.g., "kp1_mult": 1.2)
++            # - "<param>_add": add to parameter value (e.g., "Fsnc_add": 0.1)
++            # - "<param>": set parameter value directly
++            params = params.copy()
++            for k, v in dict(param_mods).items():
++                if v is None:
++                    continue
++                if k.endswith("_mult"):
++                    base = k[: -len("_mult")]
++                    if base in params.index:
++                        params[base] = float(params[base]) * float(v)
++                elif k.endswith("_add"):
++                    base = k[: -len("_add")]
++                    if base in params.index:
++                        params[base] = float(params[base]) + float(v)
++                else:
++                    if k in params.index:
++                        params[k] = float(v)
++
++        self._odesolver.set_f_params(action, params, self._last_Qsto, self._last_foodtaken)
+         if self._odesolver.successful():
+             self._odesolver.integrate(self._odesolver.t + self.sample_time)
+         else:
+diff --git a/simglucose/simulation/env.py b/simglucose/simulation/env.py
+index 45a43cb..adc1a29 100644
+--- a/simglucose/simulation/env.py
++++ b/simglucose/simulation/env.py
+@@ -55,13 +55,23 @@ class T1DSimEnv(object):
+         patient_mdl_act = Action(insulin=insulin, CHO=CHO)
+ 
+         # State update
+-        self.patient.step(patient_mdl_act)
++        mods = {}
++        get_mods = getattr(self.scenario, "get_modifiers", None)
++        if callable(get_mods):
++            try:
++                mods = get_mods(self.time) or {}
++            except Exception:
++                mods = {}
++        if mods:
++            self.patient.step(patient_mdl_act, param_mods=mods)
++        else:
++            self.patient.step(patient_mdl_act)
+ 
+         # next observation
+         BG = self.patient.observation.Gsub
+         CGM = self.sensor.measure(self.patient)
+ 
+-        return CHO, insulin, BG, CGM
++        return CHO, insulin, BG, CGM, mods
+ 
+     def step(self, action, reward_fun=risk_diff):
+         """
+@@ -71,14 +81,16 @@ class T1DSimEnv(object):
+         insulin = 0.0
+         BG = 0.0
+         CGM = 0.0
++        last_mods = {}
+ 
+         for _ in range(int(self.sample_time)):
+             # Compute moving average as the sample measurements
+-            tmp_CHO, tmp_insulin, tmp_BG, tmp_CGM = self.mini_step(action)
++            tmp_CHO, tmp_insulin, tmp_BG, tmp_CGM, tmp_mods = self.mini_step(action)
+             CHO += tmp_CHO / self.sample_time
+             insulin += tmp_insulin / self.sample_time
+             BG += tmp_BG / self.sample_time
+             CGM += tmp_CGM / self.sample_time
++            last_mods = tmp_mods or {}
+ 
+         # Compute risk index
+         horizon = 1
+@@ -87,11 +99,27 @@ class T1DSimEnv(object):
+         # Record current action
+         self.CHO_hist.append(CHO)
+         self.insulin_hist.append(insulin)
++        # Record disturbance modifiers (ground truth) for analysis/figures
++        kp1_true = float(last_mods.get("kp1_mult", 1.0)) if isinstance(last_mods, dict) else 1.0
++        fsnc_true = float(last_mods.get("Fsnc_mult", 1.0)) if isinstance(last_mods, dict) else 1.0
++        self.kp1_mult_hist.append(kp1_true)
++        self.Fsnc_mult_hist.append(fsnc_true)
++        if fsnc_true > 1.05:
++            zone = "activity"
++        elif kp1_true > 1.05:
++            zone = "stress"
++        else:
++            zone = "normal"
++        self.zone_hist.append(zone)
+ 
+         # Record next observation
+         self.time_hist.append(self.time)
+         self.BG_hist.append(BG)
+         self.CGM_hist.append(CGM)
++        try:
++            self.state_hist.append(self.patient.state.copy())
++        except Exception:
++            self.state_hist.append(self.patient.state)
+         self.risk_hist.append(risk)
+         self.LBGI_hist.append(LBGI)
+         self.HBGI_hist.append(HBGI)
+@@ -110,6 +138,7 @@ class T1DSimEnv(object):
+             sample_time=self.sample_time,
+             patient_name=self.patient.name,
+             meal=CHO,
++            param_mods=last_mods,
+             patient_state=self.patient.state,
+             time=self.time,
+             bg=BG,
+@@ -129,11 +158,18 @@ class T1DSimEnv(object):
+         self.time_hist = [self.scenario.start_time]
+         self.BG_hist = [BG]
+         self.CGM_hist = [CGM]
++        try:
++            self.state_hist = [self.patient.state.copy()]
++        except Exception:
++            self.state_hist = [self.patient.state]
+         self.risk_hist = [risk]
+         self.LBGI_hist = [LBGI]
+         self.HBGI_hist = [HBGI]
+         self.CHO_hist = []
+         self.insulin_hist = []
++        self.kp1_mult_hist = []
++        self.Fsnc_mult_hist = []
++        self.zone_hist = []
+ 
+     def reset(self):
+         self.patient.reset()
+@@ -180,8 +216,21 @@ class T1DSimEnv(object):
+         df["CGM"] = pd.Series(self.CGM_hist)
+         df["CHO"] = pd.Series(self.CHO_hist)
+         df["insulin"] = pd.Series(self.insulin_hist)
++        df["kp1_mult_true"] = pd.Series(self.kp1_mult_hist)
++        df["Fsnc_mult_true"] = pd.Series(self.Fsnc_mult_hist)
++        df["zone_true"] = pd.Series(self.zone_hist)
+         df["LBGI"] = pd.Series(self.LBGI_hist)
+         df["HBGI"] = pd.Series(self.HBGI_hist)
+         df["Risk"] = pd.Series(self.risk_hist)
++        # Patient states (x1..xN) for plot-only figure regeneration.
++        try:
++            import numpy as _np
++
++            _x = _np.asarray(self.state_hist, dtype=float)
++            if _x.ndim == 2 and _x.shape[0] == len(self.time_hist) and _x.shape[1] >= 1:
++                for j in range(_x.shape[1]):
++                    df[f"x{j+1}"] = pd.Series(_x[:, j])
++        except Exception:
++            pass
+         df = df.set_index("Time")
+         return df
+diff --git a/simglucose/simulation/scenario.py b/simglucose/simulation/scenario.py
+index ab77706..9857e57 100644
+--- a/simglucose/simulation/scenario.py
++++ b/simglucose/simulation/scenario.py
+@@ -14,6 +14,14 @@ class Scenario(object):
+     def get_action(self, t):
+         raise NotImplementedError
+ 
++    def get_modifiers(self, t):
++        """
++        Optional disturbance modifiers (e.g., stress/exercise) evaluated at time t.
++        Should return a dict of parameter modifications to be applied inside the
++        patient model for this step. Default: no modifiers.
++        """
++        return {}
++
+     def reset(self):
+         raise NotImplementedError
+ 
+@@ -45,6 +53,39 @@ class CustomScenario(Scenario):
+         pass
+ 
+ 
++class CustomScenarioWithDisturbance(CustomScenario):
++    """
++    Custom meal scenario + time-windowed disturbance modifiers.
++
++    disturbance_windows: list of dict entries, each like:
++      {
++        "start_h": 6.0,
++        "end_h": 12.0,
++        "mods": {"kp1_mult": 1.2, "p2u_mult": 0.85}
++      }
++    Time is in hours since start_time.
++    """
++
++    def __init__(self, start_time, scenario, disturbance_windows=None):
++        super().__init__(start_time=start_time, scenario=scenario)
++        self.disturbance_windows = disturbance_windows or []
++
++    def get_modifiers(self, t):
++        if not self.disturbance_windows:
++            return {}
++        dt_h = (t - self.start_time).total_seconds() / 3600.0
++        merged = {}
++        for w in self.disturbance_windows:
++            start_h = float(w.get("start_h", 0.0))
++            end_h = float(w.get("end_h", 0.0))
++            if start_h <= dt_h < end_h:
++                mods = dict(w.get("mods", {}))
++                # Merge rule: last window wins for direct-set keys; multipliers/adds
++                # overwrite as well (keeps it simple/deterministic).
++                merged.update(mods)
++        return merged
++
++
+ def parseTime(time, start_time):
+     if isinstance(time, (int, float)):
+         t = start_time + timedelta(minutes=round(time * 60.0))

@@ -273,6 +273,7 @@ class NMPCController(Controller):
         env_sample_time = info.get('sample_time', self.sample_time)
         meal = info.get('meal', 0.0)  # g/min
         current_bg = info.get('bg', observation.CGM)
+        param_mods = info.get("param_mods", {}) or {}
         
         # Load patient parameters if not already loaded
         if self.patient_params is None and patient_name is not None:
@@ -290,7 +291,8 @@ class NMPCController(Controller):
                 cgm_reading=observation.CGM,
                 meal=meal,
                 sample_time=env_sample_time,
-                patient_name=patient_name
+                patient_name=patient_name,
+                param_mods=param_mods,
             )
         except Exception as e:
             logger.error(f"NMPC solver failed: {e}")
@@ -306,7 +308,8 @@ class NMPCController(Controller):
                      cgm_reading: float,
                      meal: float,
                      sample_time: float,
-                     patient_name: Optional[str] = None) -> Action:
+                     patient_name: Optional[str] = None,
+                     param_mods: Optional[Dict[str, Any]] = None) -> Action:
         """
         Solve NMPC using HYBRID approach: NMPC optimization with PID warm start.
         
@@ -399,7 +402,8 @@ class NMPCController(Controller):
                 'patient_name': patient_name,
                 'last_Qsto': current_state[0] + current_state[1] if current_state is not None else 0,
                 'last_foodtaken': 0,
-                'u_prev': u_prev
+                'u_prev': u_prev,
+                'param_mods': param_mods or {},
             }
 
             try:
@@ -472,7 +476,8 @@ class NMPCController(Controller):
             insulin_rate=optimal_insulin_rate,
             meal=meal,
             sample_time=sample_time,
-            patient_name=patient_name
+            patient_name=patient_name,
+            param_mods=param_mods,
         )
         
         # Step 4: If NMPC solution is safe, use it directly
@@ -497,7 +502,8 @@ class NMPCController(Controller):
             sample_time=sample_time,
             patient_name=patient_name,
             worst_case_bg_min=worst_case_bg_min,
-            worst_case_bg_max=worst_case_bg_max
+            worst_case_bg_max=worst_case_bg_max,
+            param_mods=param_mods,
         )
         
         # Store safe rate for next iteration
@@ -517,7 +523,8 @@ class NMPCController(Controller):
                                   insulin_rate: float,
                                   meal: float,
                                   sample_time: float,
-                                  patient_name: Optional[str] = None) -> tuple:
+                                  patient_name: Optional[str] = None,
+                                  param_mods: Optional[Dict[str, Any]] = None) -> tuple:
         """
         Check if insulin rate is safe in worst-case scenarios.
         
@@ -630,7 +637,8 @@ class NMPCController(Controller):
             'patient_name': patient_name,
             'last_Qsto': current_state[0] + current_state[1] if current_state is not None else 0,
             'last_foodtaken': 0,
-            'u_prev': insulin_rate
+            'u_prev': insulin_rate,
+            'param_mods': param_mods or {},
         }
         
         # Check each worst-case scenario
@@ -850,7 +858,8 @@ class NMPCController(Controller):
                               sample_time: float,
                               patient_name: Optional[str] = None,
                               worst_case_bg_min: float = None,
-                              worst_case_bg_max: float = None) -> float:
+                              worst_case_bg_max: float = None,
+                              param_mods: Optional[Dict[str, Any]] = None) -> float:
         """
         Find minimal adjustment to PID output to ensure safety.
         
@@ -913,7 +922,8 @@ class NMPCController(Controller):
                 insulin_rate=test_insulin,
                 meal=meal,
                 sample_time=sample_time,
-                patient_name=patient_name
+                patient_name=patient_name,
+                param_mods=param_mods,
             )
             
             if is_safe:
@@ -936,7 +946,8 @@ class NMPCController(Controller):
             insulin_rate=safe_insulin_rate,
             meal=meal,
             sample_time=sample_time,
-            patient_name=patient_name
+            patient_name=patient_name,
+            param_mods=param_mods,
         )
         
         if not is_safe_final:
@@ -1659,6 +1670,32 @@ class NMPCController(Controller):
         
         last_Qsto = other.get('last_Qsto', x[0] + x[1])
         last_foodtaken = other.get('last_foodtaken', 0)
+
+        # Apply optional time-varying disturbance modifiers (stress/activity) if provided.
+        # Format matches T1DPatient.step(param_mods=...):
+        # - "<param>_mult": multiply (e.g., "kp1_mult": 1.2)
+        # - "<param>_add": add (e.g., "Fsnc_add": 0.1)
+        # - "<param>": set directly
+        param_mods = other.get("param_mods", None)
+        if param_mods and (not isinstance(params, dict)):
+            try:
+                params = params.copy()
+                for k, v in dict(param_mods).items():
+                    if v is None:
+                        continue
+                    if k.endswith("_mult"):
+                        base = k[: -len("_mult")]
+                        if base in params.index:
+                            params[base] = float(params[base]) * float(v)
+                    elif k.endswith("_add"):
+                        base = k[: -len("_add")]
+                        if base in params.index:
+                            params[base] = float(params[base]) + float(v)
+                    else:
+                        if k in params.index:
+                            params[k] = float(v)
+            except Exception:
+                pass
         
         # Check for NaN in state before patient model
         if not np.all(np.isfinite(x)):

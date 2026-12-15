@@ -1,0 +1,8 @@
+{
+ "cases": 1920,
+ "horizon_min": 240,
+ "insulin_violations": 0,
+ "max_increase_with_more_insulin": 0.0,
+ "disturbance_violations": 0,
+ "max_decrease_with_larger_d": 0.0
+}

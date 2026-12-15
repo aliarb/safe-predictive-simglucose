@@ -1,0 +1,132 @@
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+================================================================================
+NMPC WITH CONSTRAINTS vs OTHER CONTROLLERS - PAPER COMPARISON
+================================================================================
+
+Simulation Setup:
+  Patient: adolescent#001
+  Duration: 32.0 hours
+  Meals: 7h (45g), 12h (70g), 18h (80g), 31h (45g)
+  Disturbance profile: stress_active_32h (mixed day: baseline meals + combined activity (↑Fsnc, ↑p2u) and stress (↑kp1, ↓p2u) windows)
+  Results will be saved to: revision_r1/raw/repro_stress_active_32h
+
+NMPC Runtime Settings:
+  Mode: DEFAULT
+  prediction_horizon=60 min, control_horizon=30 min, ode_time_step=1.0 min
+  max_iterations=None, max_optimization_time=None sec
+
+================================================================================
+
+[1/4] Running Basal-Bolus Controller...
+[23:03:41] starting: Basal-Bolus (32.0h)
+Process ID: 51806
+Simulation starts ...
+Simulation Completed!
+[23:03:45] finished: Basal-Bolus (32.0h) (elapsed 0.1 min)
+   ✓ Complete
+
+[2/4] Running PID Controller...
+[23:03:45] starting: PID (32.0h)
+Process ID: 51806
+Simulation starts ...
+Simulation Completed!
+[23:03:50] finished: PID (32.0h) (elapsed 0.1 min)
+   ✓ Complete
+
+[3/4] Running NMPC Controller with Constraints...
+[23:03:50] starting: Safe-NMPC (constraints) (32.0h)
+Process ID: 51806
+Simulation starts ...
+[23:04:06] still running: Safe-NMPC (constraints) (32.0h) (elapsed 0.3 min)
+[23:04:21] still running: Safe-NMPC (constraints) (32.0h) (elapsed 0.5 min)
+[23:04:36] still running: Safe-NMPC (constraints) (32.0h) (elapsed 0.8 min)
+[23:04:51] still running: Safe-NMPC (constraints) (32.0h) (elapsed 1.0 min)
+[23:05:06] still running: Safe-NMPC (constraints) (32.0h) (elapsed 1.3 min)
+[23:05:21] still running: Safe-NMPC (constraints) (32.0h) (elapsed 1.5 min)
+[23:05:36] still running: Safe-NMPC (constraints) (32.0h) (elapsed 1.8 min)
+[23:05:51] still running: Safe-NMPC (constraints) (32.0h) (elapsed 2.0 min)
+Simulation Completed!
+[23:05:57] finished: Safe-NMPC (constraints) (32.0h) (elapsed 2.1 min)
+   ✓ Complete
+      Constraint bounds: [80.0, 170.0] mg/dL
+      Barrier weight: 20.0
+
+Skipping Safe-NMPC (RL-Tuned) (default). Use --no-skip-rl-tuned or --include-rl-tuned to include it.
+
+[4/4] Running Safe-NMPC (Event-Triggered, GP)...
+[23:05:57] starting: Safe-NMPC (Event-Triggered) (32.0h)
+Process ID: 51806
+Simulation starts ...
+[23:06:12] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 0.3 min)
+[23:06:27] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 0.5 min)
+[23:06:42] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 0.8 min)
+[23:06:57] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 1.0 min)
+[23:07:12] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 1.3 min)
+[23:07:27] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 1.5 min)
+[23:07:42] still running: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 1.8 min)
+Simulation Completed!
+[23:07:55] finished: Safe-NMPC (Event-Triggered) (32.0h) (elapsed 2.0 min)
+   ✓ Complete
+
+================================================================================
+CALCULATING PERFORMANCE METRICS
+================================================================================
+
+================================================================================
+SAVING RESULTS FOR PAPER
+================================================================================
+✓ Saved CSV table: revision_r1/raw/repro_stress_active_32h/controller_comparison_table.csv
+⚠  Using custom LaTeX generator (reason: ImportError)
+✓ Saved LaTeX table: revision_r1/raw/repro_stress_active_32h/controller_comparison_table.tex
+✓ Saved formatted LaTeX table: revision_r1/raw/repro_stress_active_32h/controller_comparison_table_formatted.tex
+✓ Saved JSON summary: revision_r1/raw/repro_stress_active_32h/controller_comparison_summary.json
+✓ Saved individual controller CSV files
+
+================================================================================
+PERFORMANCE COMPARISON SUMMARY
+================================================================================
+
+Key Metrics:
+                             RMSE to 140 (mg/dL)  Time in Range 70-180 (%)  Time Below 70 (%)  Time Above 180 (%)  Constraint Violation Rate (%)  Mean Risk Index  Mean Insulin (U/min)  Insulin per Day (U/day)
+Controller                                                                                                                                                                                                      
+Patient (Basal-Bolus)                  22.549768                100.000000           0.000000            0.000000                       0.000000         1.625153              0.025387                 0.609278
+PID                                    44.780873                 79.563183          12.636505            7.800312                      20.436817         6.599146              0.024423                 0.586162
+Safe-NMPC                              37.237276                 88.299532          11.700468            0.000000                      11.700468         4.486889              0.024606                 0.590535
+Safe-NMPC (Event-Triggered)            25.483836                100.000000           0.000000            0.000000                       0.000000         1.997773              0.028373                 0.680952
+
+================================================================================
+GENERATING PUBLICATION-QUALITY FIGURES
+================================================================================
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/examples/compare_nmpc_for_paper.py:1022: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout(rect=[0.02, 0.02, 0.98, 0.95])
+✓ Saved PNG figure: revision_r1/raw/repro_stress_active_32h/controller_comparison.png
+✓ Saved PDF figure: revision_r1/raw/repro_stress_active_32h/controller_comparison.pdf
+✓ Saved BG+Insulin figure: revision_r1/raw/repro_stress_active_32h/nmpc_bg_insulin.png
+✓ Saved BG+Insulin figure (PDF): revision_r1/raw/repro_stress_active_32h/nmpc_bg_insulin.pdf
+✓ Saved RMSE+Risk CSV: revision_r1/raw/repro_stress_active_32h/nmpc_rmse_risk.csv
+✓ Saved RMSE+Risk figure: revision_r1/raw/repro_stress_active_32h/nmpc_rmse_risk.png
+✓ Saved RMSE+Risk figure (PDF): revision_r1/raw/repro_stress_active_32h/nmpc_rmse_risk.pdf
+
+Generating 6-panel multi-day comparison figure (stacked, all methods)...
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/examples/compare_nmpc_for_paper.py:1556: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig6.tight_layout(rect=[0.02, 0.02, 0.98, 0.98])
+✓ Saved 6-panel figure: revision_r1/raw/repro_stress_active_32h/nmpc_multiday_6panel.png
+✓ Saved 6-panel figure (PDF): revision_r1/raw/repro_stress_active_32h/nmpc_multiday_6panel.pdf
+
+================================================================================
+COMPARISON COMPLETE!
+================================================================================
+
+All results saved to: revision_r1/raw/repro_stress_active_32h
+
+Files generated:
+  - controller_comparison_table.csv (Excel-compatible)
+  - controller_comparison_table.tex (LaTeX table)
+  - controller_comparison_table_formatted.tex (Formatted LaTeX)
+  - controller_comparison_summary.json (JSON summary)
+  - controller_comparison.png (High-resolution figure)
+  - controller_comparison.pdf (Vector figure)
+  - [Controller]_detailed.csv (Individual controller data)
+
+================================================================================

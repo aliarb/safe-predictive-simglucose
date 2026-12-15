@@ -75,7 +75,7 @@ class T1DPatient(Patient):
     def sample_time(self):
         return self.SAMPLE_TIME
 
-    def step(self, action):
+    def step(self, action, param_mods=None):
         # Convert announcing meal to the meal amount to eat at the moment
         to_eat = self._announce_meal(action.CHO)
         action = action._replace(CHO=to_eat)
@@ -102,9 +102,30 @@ class T1DPatient(Patient):
         self._last_action = action
 
         # ODE solver
-        self._odesolver.set_f_params(
-            action, self._params, self._last_Qsto, self._last_foodtaken
-        )
+        params = self._params
+        if param_mods:
+            # Apply simple time-varying parameter modifiers (e.g., stress/exercise).
+            # Supported keys:
+            # - "<param>_mult": multiply parameter value (e.g., "kp1_mult": 1.2)
+            # - "<param>_add": add to parameter value (e.g., "Fsnc_add": 0.1)
+            # - "<param>": set parameter value directly
+            params = params.copy()
+            for k, v in dict(param_mods).items():
+                if v is None:
+                    continue
+                if k.endswith("_mult"):
+                    base = k[: -len("_mult")]
+                    if base in params.index:
+                        params[base] = float(params[base]) * float(v)
+                elif k.endswith("_add"):
+                    base = k[: -len("_add")]
+                    if base in params.index:
+                        params[base] = float(params[base]) + float(v)
+                else:
+                    if k in params.index:
+                        params[k] = float(v)
+
+        self._odesolver.set_f_params(action, params, self._last_Qsto, self._last_foodtaken)
         if self._odesolver.successful():
             self._odesolver.integrate(self._odesolver.t + self.sample_time)
         else:

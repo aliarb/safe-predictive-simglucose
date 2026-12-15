@@ -1,0 +1,1442 @@
+[
+ {
+  "id": "pid0.01/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.01/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.01
+   },
+   "name": "pid0.01"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.02/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.02
+   },
+   "name": "pid0.02"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.05/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.05
+   },
+   "name": "pid0.05"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.1/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.1
+   },
+   "name": "pid0.1"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.2/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.2
+   },
+   "name": "pid0.2"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.35/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.35
+   },
+   "name": "pid0.35"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid0.5/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 0.5
+   },
+   "name": "pid0.5"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/meals/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/child001_s100",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "pid1.0/mixed/child001_s101",
+  "spec": {
+   "type": "pid",
+   "cfg": {
+    "scale": 1.0
+   },
+   "name": "pid1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ }
+]

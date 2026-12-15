@@ -1,0 +1,9 @@
+tag,scenario,runs,runs_TBR54_pos,runs_hypoL1
+bb_oracle,meals,81,7,18
+bb_oracle,mixed,81,8,21
+pid,meals,81,43,64
+pid,mixed,81,53,71
+proposed,meals,81,0,5
+proposed,mixed,81,0,18
+zone_mpc,meals,81,18,26
+zone_mpc,mixed,81,21,33

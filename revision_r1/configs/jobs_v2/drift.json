@@ -1,0 +1,830 @@
+[
+ {
+  "id": "drift_proposed/drift/adolescent002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adolescent#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/adolescent005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adolescent#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/adolescent008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adolescent#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/adult002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adult#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/adult005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adult#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/adult008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "adult#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/child002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "child#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/child005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "child#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed/drift/child008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "proposed"
+  },
+  "subject": "child#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adolescent002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adolescent#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adolescent005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adolescent#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adolescent008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adolescent#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adult002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adult#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adult005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adult#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/adult008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "adult#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/child002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "child#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/child005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "child#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_fixedmean/drift/child008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "proposed_fixedmean"
+  },
+  "subject": "child#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adolescent002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adolescent#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adolescent005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adolescent#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adolescent008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adolescent#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adult002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adult#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adult005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adult#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/adult008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "adult#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/child002_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "child#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/child005_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "child#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_proposed_W240/drift/child008_s0",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight",
+    "window": 240
+   },
+   "model": "true",
+   "name": "proposed_W240"
+  },
+  "subject": "child#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adolescent002_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adolescent#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adolescent005_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adolescent#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adolescent008_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adolescent#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adult002_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adult#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adult005_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adult#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/adult008_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "adult#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/child002_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "child#002",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/child005_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "child#005",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ },
+ {
+  "id": "drift_zone_mpc/drift/child008_s0",
+  "spec": {
+   "type": "zone_mpc",
+   "name": "zone_mpc"
+  },
+  "subject": "child#008",
+  "scenario": "drift",
+  "seed": 0,
+  "days": 7,
+  "perturb": {}
+ }
+]

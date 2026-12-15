@@ -1,0 +1,24 @@
+tune_shield: 72 jobs, 72 to run
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[10/72] 44s last=ub160_b0.1_sl1.0/meals/adolescent001_s101 (19s)
+[20/72] 63s last=ub160_b0.1_sl1.0/mixed/adult001_s100 (19s)
+[30/72] 127s last=ub180_b0.05_sl1.0/meals/adult001_s101 (24s)
+[40/72] 151s last=ub180_b0.1_sl1.0/mixed/adolescent001_s101 (21s)
+[50/72] 191s last=ub200_b0.05_sl1.0/meals/adolescent001_s101 (22s)
+[60/72] 220s last=ub200_b0.1_sl1.0/meals/adolescent001_s100 (23s)
+[70/72] 243s last=ub200_b0.1_sl1.0/meals/child001_s101 (21s)
+[72/72] 256s last=ub200_b0.1_sl1.0/mixed/child001_s101 (20s)
+done

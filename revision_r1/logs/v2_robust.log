@@ -1,0 +1,52 @@
+robust: 567 jobs, 351 to run
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[10/351] 54s last=rob_cgm_spikes_proposed/mixed/adult004_s0 (19s)
+[20/351] 77s last=rob_cgm_spikes_proposed/mixed/adult006_s0 (31s)
+[30/351] 111s last=rob_cgm_drift_up_proposed/mixed/adolescent004_s0 (20s)
+[40/351] 134s last=rob_cgm_drift_up_proposed/mixed/adult005_s0 (19s)
+[50/351] 165s last=rob_cgm_drift_up_proposed/mixed/child005_s0 (20s)
+[60/351] 186s last=rob_cgm_drift_down_proposed/mixed/adolescent007_s0 (17s)
+[70/351] 218s last=rob_cgm_drift_down_proposed/mixed/adult007_s0 (20s)
+[80/351] 240s last=rob_cgm_drift_down_proposed/mixed/child009_s0 (18s)
+[90/351] 273s last=rob_cgm_compression_proposed/mixed/adult002_s0 (18s)
+[100/351] 297s last=rob_cgm_compression_proposed/mixed/child002_s0 (19s)
+[110/351] 323s last=rob_pump_error_proposed/mixed/adolescent004_s0 (17s)
+[120/351] 352s last=rob_pump_error_proposed/mixed/adult005_s0 (21s)
+[130/351] 377s last=rob_pump_error_proposed/mixed/child005_s0 (17s)
+[140/351] 407s last=rob_pump_occlusion_proposed/mixed/adolescent005_s0 (27s)
+[150/351] 429s last=rob_pump_occlusion_proposed/mixed/adult007_s0 (18s)
+[160/351] 456s last=rob_pump_occlusion_proposed/mixed/child007_s0 (24s)
+[170/351] 477s last=rob_close_meals_proposed/close_meals/adolescent009_s0 (16s)
+[180/351] 503s last=rob_close_meals_proposed/close_meals/adult009_s0 (22s)
+[190/351] 524s last=rob_oob_proposed/oob/adolescent003_s0 (14s)
+[200/351] 548s last=rob_oob_proposed/oob/adolescent010_s0 (24s)
+[210/351] 571s last=rob_oob_proposed/oob/child006_s0 (16s)
+[220/351] 595s last=rob_fail0.1_proposed/mixed/adolescent003_s0 (23s)
+[230/351] 619s last=rob_fail0.1_proposed/mixed/adult008_s0 (15s)
+[240/351] 641s last=rob_fail0.1_proposed/mixed/child003_s0 (22s)
+[250/351] 669s last=rob_fail0.3_proposed/mixed/adolescent007_s0 (17s)
+[260/351] 691s last=rob_fail0.3_proposed/mixed/adult003_s0 (23s)
+[270/351] 716s last=rob_fail0.3_proposed/mixed/child010_s0 (15s)
+[280/351] 739s last=rob_model_pop_proposed/mixed/adolescent005_s0 (24s)
+[290/351] 763s last=rob_model_pop_proposed/mixed/child003_s0 (16s)
+[300/351] 786s last=rob_model_isens70_proposed/mixed/adolescent004_s0 (16s)
+[310/351] 809s last=rob_model_isens70_proposed/mixed/adult005_s0 (14s)
+[320/351] 830s last=rob_model_isens70_proposed/mixed/child005_s0 (16s)
+[330/351] 853s last=rob_model_isens130_proposed/mixed/adolescent007_s0 (15s)
+[340/351] 875s last=rob_model_isens130_proposed/mixed/adult008_s0 (13s)
+[350/351] 897s last=rob_model_isens130_proposed/mixed/child009_s0 (13s)
+[351/351] 900s last=rob_model_isens130_proposed/mixed/child010_s0 (13s)
+done

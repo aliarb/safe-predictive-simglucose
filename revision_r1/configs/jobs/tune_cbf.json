@@ -1,0 +1,3170 @@
+[
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.25_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.1_dmin-0.5_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.1,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.1_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.25_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.3_dmin-0.5_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.3,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.3_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.25_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.25,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.25_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k1.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 1.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k1.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "g0.5_dmin-0.5_k2.0/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "gamma": 0.5,
+    "d_min": -0.5,
+    "k_sigma": 2.0
+   },
+   "model": "true",
+   "name": "g0.5_dmin-0.5_k2.0"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ }
+]

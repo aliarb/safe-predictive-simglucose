@@ -17,6 +17,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import argparse
 import json
 import os
@@ -40,7 +41,7 @@ from simglucose.controller.event_triggered_nmpc import EventTriggeredNMPCControl
 from simglucose.sensor.cgm import CGMSensor
 from simglucose.actuator.pump import InsulinPump
 from simglucose.patient.t1dpatient import T1DPatient
-from simglucose.simulation.scenario import CustomScenario
+from simglucose.simulation.scenario import CustomScenario, CustomScenarioWithDisturbance
 from simglucose.simulation.sim_engine import SimObj, sim
 
 def _configure_stdout_for_live_logs() -> None:
@@ -184,6 +185,15 @@ parser.add_argument(
     default=32.0,
     help="Simulation duration in hours (default: 32). Use smaller values for quick checks.",
 )
+parser.add_argument(
+    "--disturbance-profile",
+    type=str,
+    default="baseline",
+    choices=["baseline", "stress_day", "active_day", "stress_active_32h"],
+    help="Disturbance profile to simulate. 'baseline' uses meals only. "
+    "'stress_day' and 'active_day' add time-varying physiology modifiers (18h recommended). "
+    "'stress_active_32h' combines both stress and activity windows (32h recommended).",
+)
 
 args = parser.parse_args()
 
@@ -231,6 +241,52 @@ os.makedirs(comparison_path, exist_ok=True)
 # Create custom meal scenario
 BASE_MEALS = [(7.0, 45), (12.0, 70), (18.0, 80)]  # (hour after start, grams)
 
+# Disturbance profiles (meals + stress/exercise parameter modifiers)
+# Stress/exercise are approximated by time-varying parameter scaling in the simulator model:
+# - stress: increase hepatic glucose production (kp1) and reduce insulin action responsiveness (p2u)
+# - exercise/activity: increase glucose utilization baseline (Fsnc) and increase insulin action responsiveness (p2u)
+DISTURBANCE_PROFILES = {
+    "baseline": {
+        "meals": None,  # use BASE_MEALS repeated across days
+        "windows": [],
+        "desc": "baseline meals only",
+    },
+    # 18h: frequent/high meals + stress windows
+    "stress_day": {
+        "meals": [(1.0, 30), (4.0, 60), (7.0, 80), (10.0, 40), (13.0, 70), (16.0, 50)],
+        "windows": [
+            {"start_h": 6.0, "end_h": 12.0, "mods": {"kp1_mult": 1.20, "p2u_mult": 0.85}},
+            {"start_h": 14.0, "end_h": 18.0, "mods": {"kp1_mult": 1.15, "p2u_mult": 0.90}},
+        ],
+        "desc": "stress-heavy day: frequent/high meals + stress-induced ↑EGP and ↓insulin sensitivity",
+    },
+    # 18h: fewer meals + activity windows
+    "active_day": {
+        "meals": [(4.0, 40), (10.0, 60), (16.0, 30)],
+        "windows": [
+            {"start_h": 6.0, "end_h": 8.0, "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
+            {"start_h": 12.0, "end_h": 14.0, "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
+        ],
+        "desc": "activity-heavy day: fewer meals + exercise-induced ↑utilization and ↑insulin sensitivity",
+    },
+    # 32h: combine activity + stress (two types of windows) while keeping baseline meals repeated across days
+    "stress_active_32h": {
+        "meals": None,  # reuse BASE_MEALS repeated across days
+        "windows": [
+            # Day 1 activity blocks
+            {"start_h": 6.0, "end_h": 8.0, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
+            {"start_h": 12.0, "end_h": 14.0, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
+            # Day 1 stress blocks
+            # Move stress window to start right after activity zone 2 (12–14h)
+            {"start_h": 14.0, "end_h": 18.0, "kind": "stress", "mods": {"kp1_mult": 1.20, "p2u_mult": 0.85}},
+            # Day 2 (partial) activity + stress blocks (within 32h)
+            {"start_h": 24.5, "end_h": 26.5, "kind": "activity", "mods": {"Fsnc_mult": 1.35, "p2u_mult": 1.20, "kp1_mult": 0.95}},
+            {"start_h": 28.0, "end_h": 31.5, "kind": "stress", "mods": {"kp1_mult": 1.15, "p2u_mult": 0.90}},
+        ],
+        "desc": "mixed day: baseline meals + combined activity (↑Fsnc, ↑p2u) and stress (↑kp1, ↓p2u) windows",
+    },
+}
+
 
 def _build_meal_scenario(duration_hours: float):
     """
@@ -248,8 +304,25 @@ def _build_meal_scenario(duration_hours: float):
     return scenario_list
 
 
-meal_scenario = _build_meal_scenario(SIM_DURATION_HOURS)
-scenario = CustomScenario(start_time=start_time, scenario=meal_scenario)
+DIST_PROFILE = getattr(args, "disturbance_profile", None) or "baseline"
+if DIST_PROFILE not in DISTURBANCE_PROFILES:
+    DIST_PROFILE = "baseline"
+
+profile = DISTURBANCE_PROFILES[DIST_PROFILE]
+if profile["meals"] is None:
+    meal_scenario = _build_meal_scenario(SIM_DURATION_HOURS)
+else:
+    # No repetition for special 18h experiments unless the user extends duration.
+    meal_scenario = [(float(t_h), int(g)) for t_h, g in profile["meals"] if float(t_h) <= SIM_DURATION_HOURS]
+
+if profile["windows"]:
+    scenario = CustomScenarioWithDisturbance(
+        start_time=start_time,
+        scenario=meal_scenario,
+        disturbance_windows=profile["windows"],
+    )
+else:
+    scenario = CustomScenario(start_time=start_time, scenario=meal_scenario)
 
 # Create patient, sensor, and pump (same for all controllers)
 patient = T1DPatient.withName('adolescent#001')
@@ -261,12 +334,49 @@ print(f"  Patient: {patient.name}")
 print(f"  Duration: {args.duration_hours:.1f} hours")
 meal_desc = ", ".join([f"{t:.0f}h ({g}g)" for t, g in meal_scenario])
 print(f"  Meals: {meal_desc}")
+print(f"  Disturbance profile: {DIST_PROFILE} ({profile['desc']})")
 print(f"  Results will be saved to: {comparison_path}")
 print("\nNMPC Runtime Settings:")
 print(f"  Mode: {'FAST' if args.fast else 'DEFAULT'}")
 print(f"  prediction_horizon={PRED_H} min, control_horizon={CTRL_H} min, ode_time_step={ODE_DT} min")
 print(f"  max_iterations={MAX_ITER}, max_optimization_time={MAX_TIME} sec")
 print("\n" + "=" * 80)
+
+# Safety tuning presets (used to make high-disturbance runs more conservative).
+# Goal: reduce time below 70 mg/dL while keeping hyperglycemia controlled.
+IS_HIGH_DISTURBANCE = DIST_PROFILE in {"stress_day", "active_day", "stress_active_32h"}
+
+NMPC_SAFETY_KWARGS = dict(
+    barrier_weight=20.0 if IS_HIGH_DISTURBANCE else 10.0,
+    hypo_penalty_weight=250.0 if IS_HIGH_DISTURBANCE else 100.0,
+    hyper_penalty_weight=25.0 if IS_HIGH_DISTURBANCE else 15.0,
+    insulin_rate_penalty_weight=150.0 if IS_HIGH_DISTURBANCE else 100.0,
+    delta_u_asymmetry=3.0 if IS_HIGH_DISTURBANCE else 2.0,
+    # Gain scheduling (reduce insulin when BG is low; more aggressive when BG is high)
+    pid_schedule=bool(IS_HIGH_DISTURBANCE),
+    pid_low_bg=110.0,
+    pid_high_bg=170.0,
+    pid_P_low=0.0006,
+    pid_I_low=0.000006,
+    pid_D_low=0.0008,
+    pid_P_mid=0.0010,
+    pid_I_mid=0.000010,
+    pid_D_mid=0.0010,
+    pid_P_high=0.0012,
+    pid_I_high=0.000012,
+    pid_D_high=0.0012,
+)
+
+# Event-trigger tuning: earlier hypo prevention; slightly earlier hyper mitigation.
+EVENT_TUNE = dict(
+    hypo_threshold=78.0 if IS_HIGH_DISTURBANCE else 70.0,
+    hyper_threshold=170.0 if IS_HIGH_DISTURBANCE else 180.0,
+    uncertainty_k=1.2 if IS_HIGH_DISTURBANCE else 1.0,
+    suspend_minutes=20.0 if IS_HIGH_DISTURBANCE else float(args.event_suspend_minutes),
+    cooldown_minutes=20.0 if IS_HIGH_DISTURBANCE else float(args.event_cooldown_minutes),
+    bg_trigger=145.0 if IS_HIGH_DISTURBANCE else 155.0,
+    suspend_basal_scale=0.2 if IS_HIGH_DISTURBANCE else 0.0,
+)
 
 # Dictionary to store all results
 all_results = {}
@@ -315,16 +425,30 @@ controller3 = NMPCController(
     # Fine-tuned baseline params (center for RL finetuning)
     q_weight=2.0,
     r_weight=0.1,
-    bg_min=70.0,
-    bg_max=180.0,
-    barrier_weight=10.0,  # Constraint enforcement weight
+    # For high-disturbance patterns, tighten the internal safety band to add buffer
+    # against leaving the clinical 70--180 mg/dL range due to uncertainty.
+    bg_min=80.0 if IS_HIGH_DISTURBANCE else 70.0,
+    bg_max=170.0 if IS_HIGH_DISTURBANCE else 180.0,
+    barrier_weight=float(NMPC_SAFETY_KWARGS["barrier_weight"]),  # Constraint enforcement weight
     q_terminal_weight=3.0,
     r_delta_weight=0.3,
-    hypo_penalty_weight=100.0,
-    hyper_penalty_weight=15.0,
+    hypo_penalty_weight=float(NMPC_SAFETY_KWARGS["hypo_penalty_weight"]),
+    hyper_penalty_weight=float(NMPC_SAFETY_KWARGS["hyper_penalty_weight"]),
     zone_transition_smoothness=5.0,
-    insulin_rate_penalty_weight=100.0,
-    delta_u_asymmetry=2.0,
+    insulin_rate_penalty_weight=float(NMPC_SAFETY_KWARGS["insulin_rate_penalty_weight"]),
+    delta_u_asymmetry=float(NMPC_SAFETY_KWARGS["delta_u_asymmetry"]),
+    pid_schedule=bool(NMPC_SAFETY_KWARGS["pid_schedule"]),
+    pid_low_bg=float(NMPC_SAFETY_KWARGS["pid_low_bg"]),
+    pid_high_bg=float(NMPC_SAFETY_KWARGS["pid_high_bg"]),
+    pid_P_low=float(NMPC_SAFETY_KWARGS["pid_P_low"]),
+    pid_I_low=float(NMPC_SAFETY_KWARGS["pid_I_low"]),
+    pid_D_low=float(NMPC_SAFETY_KWARGS["pid_D_low"]),
+    pid_P_mid=float(NMPC_SAFETY_KWARGS["pid_P_mid"]),
+    pid_I_mid=float(NMPC_SAFETY_KWARGS["pid_I_mid"]),
+    pid_D_mid=float(NMPC_SAFETY_KWARGS["pid_D_mid"]),
+    pid_P_high=float(NMPC_SAFETY_KWARGS["pid_P_high"]),
+    pid_I_high=float(NMPC_SAFETY_KWARGS["pid_I_high"]),
+    pid_D_high=float(NMPC_SAFETY_KWARGS["pid_D_high"]),
     verbose=False
 )
 _apply_nmpc_caps(controller3)
@@ -384,16 +508,16 @@ if args.include_event_triggered:
         use_optimization=bool(args.nmpc_use_optimization),
         q_weight=2.0,
         r_weight=0.1,
-        bg_min=70.0,
-        bg_max=180.0,
-        barrier_weight=10.0,
+        bg_min=float(getattr(controller3, "bg_min", 70.0)),
+        bg_max=float(getattr(controller3, "bg_max", 180.0)),
+        barrier_weight=float(getattr(controller3, "barrier_weight", 10.0)),
         q_terminal_weight=3.0,
         r_delta_weight=0.3,
-        hypo_penalty_weight=100.0,
-        hyper_penalty_weight=15.0,
+        hypo_penalty_weight=float(getattr(controller3, "hypo_penalty_weight", 100.0)),
+        hyper_penalty_weight=float(getattr(controller3, "hyper_penalty_weight", 15.0)),
         zone_transition_smoothness=5.0,
-        insulin_rate_penalty_weight=100.0,
-        delta_u_asymmetry=2.0,
+        insulin_rate_penalty_weight=float(getattr(controller3, "insulin_rate_penalty_weight", 100.0)),
+        delta_u_asymmetry=float(getattr(controller3, "delta_u_asymmetry", 2.0)),
         # Use the same supervisor PID gains/schedule as the baseline Safe-NMPC for fair comparison
         pid_P=float(getattr(controller3, "pid_P", 0.001)),
         pid_I=float(getattr(controller3, "pid_I", 0.00001)),
@@ -416,14 +540,16 @@ if args.include_event_triggered:
     controller5 = EventTriggeredNMPCController(
         base5,
         target_bg=140.0,
-        hypo_threshold=70.0,
-        hyper_threshold=180.0,
+        hypo_threshold=float(EVENT_TUNE["hypo_threshold"]),
+        hyper_threshold=float(EVENT_TUNE["hyper_threshold"]),
         prediction_horizon_minutes=30.0,
         pulse_max_u_per_min=float(args.event_pulse_max),
         pulse_minutes=float(args.event_pulse_minutes),
-        cooldown_minutes=float(args.event_cooldown_minutes),
-        suspend_minutes=float(args.event_suspend_minutes),
-        uncertainty_k=1.0,
+        cooldown_minutes=float(EVENT_TUNE["cooldown_minutes"]),
+        suspend_minutes=float(EVENT_TUNE["suspend_minutes"]),
+        suspend_basal_scale=float(EVENT_TUNE["suspend_basal_scale"]),
+        uncertainty_k=float(EVENT_TUNE["uncertainty_k"]),
+        bg_trigger=float(EVENT_TUNE["bg_trigger"]),
         verbose=False,  # keep compare output clean; debug columns are still saved in CSV
     )
     sim_obj5 = SimObj(env5, controller5, SIM_DURATION, animate=False, path=comparison_path)
@@ -1160,16 +1286,16 @@ try:
                     use_optimization=bool(args.nmpc_use_optimization),
                     q_weight=2.0,
                     r_weight=0.1,
-                    bg_min=70.0,
-                    bg_max=180.0,
-                    barrier_weight=10.0,
+                    bg_min=float(getattr(controller3, "bg_min", 70.0)),
+                    bg_max=float(getattr(controller3, "bg_max", 180.0)),
+                    barrier_weight=float(getattr(controller3, "barrier_weight", 10.0)),
                     q_terminal_weight=3.0,
                     r_delta_weight=0.3,
-                    hypo_penalty_weight=100.0,
-                    hyper_penalty_weight=15.0,
+                    hypo_penalty_weight=float(getattr(controller3, "hypo_penalty_weight", 100.0)),
+                    hyper_penalty_weight=float(getattr(controller3, "hyper_penalty_weight", 15.0)),
                     zone_transition_smoothness=5.0,
-                    insulin_rate_penalty_weight=100.0,
-                    delta_u_asymmetry=2.0,
+                    insulin_rate_penalty_weight=float(getattr(controller3, "insulin_rate_penalty_weight", 100.0)),
+                    delta_u_asymmetry=float(getattr(controller3, "delta_u_asymmetry", 2.0)),
                     pid_P=float(getattr(controller3, "pid_P", 0.001)),
                     pid_I=float(getattr(controller3, "pid_I", 0.00001)),
                     pid_D=float(getattr(controller3, "pid_D", 0.001)),
@@ -1191,26 +1317,30 @@ try:
                 return EventTriggeredNMPCController(
                     base,
                     target_bg=140.0,
-                    hypo_threshold=70.0,
-                    hyper_threshold=180.0,
+                    hypo_threshold=float(EVENT_TUNE["hypo_threshold"]),
+                    hyper_threshold=float(EVENT_TUNE["hyper_threshold"]),
                     prediction_horizon_minutes=30.0,
                     pulse_max_u_per_min=float(args.event_pulse_max),
                     pulse_minutes=float(args.event_pulse_minutes),
-                    cooldown_minutes=float(args.event_cooldown_minutes),
-                    suspend_minutes=float(args.event_suspend_minutes),
-                    uncertainty_k=1.0,
+                    cooldown_minutes=float(EVENT_TUNE["cooldown_minutes"]),
+                    suspend_minutes=float(EVENT_TUNE["suspend_minutes"]),
+                    suspend_basal_scale=float(EVENT_TUNE["suspend_basal_scale"]),
+                    uncertainty_k=float(EVENT_TUNE["uncertainty_k"]),
+                    bg_trigger=float(EVENT_TUNE["bg_trigger"]),
                     verbose=False,
                 )
             raise ValueError(f"Unknown controller name: {name}")
 
+        # Build per-method history from the already-simulated results.
+        # The env saves patient states (x1..xN) into the result dataframe, which allows
+        # regenerating figures from CSV later without rerunning simulations.
         per_method = {}
         for name in _included:
-            _p_int = T1DPatient.withName(patient.name)
-            _s_int = CGMSensor.withName("Dexcom", seed=1)
-            _pump_int = InsulinPump.withName("Insulet")
-            _env_int = T1DSimEnv(_p_int, _s_int, _pump_int, scenario)
-            _ctrl = _make_controller(name)
-            df_hist, state_df = _run_with_state_history(_env_int, _ctrl, SIM_DURATION)
+            df_hist = all_results.get(name, None)
+            if df_hist is None:
+                continue
+            state_cols = [c for c in df_hist.columns if isinstance(c, str) and c.startswith("x") and c[1:].isdigit()]
+            state_df = df_hist[state_cols].copy() if state_cols else pd.DataFrame(index=df_hist.index)
             per_method[name] = (df_hist, state_df)
 
         # Use a common time axis (hours) from the first method
@@ -1244,6 +1374,20 @@ try:
 
         # (a) Meal/disturbance profiles
         axa.stem(meal_t, meal_g, basefmt=" ", linefmt="k--", markerfmt="ko")
+        # Overlay stress/exercise windows as light shading when present.
+        if profile.get("windows"):
+            for w in profile["windows"]:
+                kind = str(w.get("kind", "disturbance")).lower()
+                if kind == "activity":
+                    color = "#1f77b4"  # matplotlib blue
+                    alpha = 0.10
+                elif kind == "stress":
+                    color = "gray"
+                    alpha = 0.12
+                else:
+                    color = "gray"
+                    alpha = 0.10
+                axa.axvspan(float(w["start_h"]), float(w["end_h"]), color=color, alpha=alpha, zorder=0)
         axa.set_title("(a) Meal / Disturbance Profile", fontweight="bold")
         axa.set_ylabel("CHO (g)", fontweight="bold")
         axa.set_xlim(0, SIM_DURATION_HOURS)
@@ -1253,7 +1397,7 @@ try:
         _display_name = {
             BB_LABEL: "Ideal patient",
             "Safe-NMPC": "NMPC",
-            "Safe-NMPC (Event-Triggered)": "PEPC",
+            "Safe-NMPC (Event-Triggered)": "Proposed",
         }
 
         # (b) BG regulation under disturbances (same style as controller_comparison ax1)
@@ -1275,7 +1419,7 @@ try:
         axb.axhspan(70, 140, alpha=0.12, color="green", label="_nolegend_")
         axb.axhspan(140, 180, alpha=0.12, color="orange", label="_nolegend_")
         axb.axhspan(180, 1000, alpha=0.10, color="red", label="_nolegend_")
-        axb.axhline(140, color="black", linestyle="--", linewidth=1, alpha=0.5, label="Target (140 mg/dL)")
+        axb.axhline(140, color="black", linestyle="--", linewidth=1, alpha=0.5, label="_nolegend_")
         for i, mt in enumerate(meal_times):
             axb.axvline(mt, color=meal_colors[i % len(meal_colors)], linestyle="--", linewidth=2, alpha=0.7, zorder=0)
         axb.set_title("(b) BG Regulation Under Disturbances", fontweight="bold")
@@ -1338,7 +1482,16 @@ try:
             df_hist, _state_df = per_method[name]
             th = (df_hist.index - t0).total_seconds() / 3600.0
             linestyle = "--" if name == "Safe-NMPC (RL-Tuned)" else "-"
-            axe.plot(th, _state_df["x6"].to_numpy(), color=colors[name], linewidth=2, alpha=0.85, linestyle=linestyle, label=_display_name.get(name, name))
+            if "x6" in _state_df.columns:
+                axe.plot(
+                    th,
+                    _state_df["x6"].to_numpy(),
+                    color=colors[name],
+                    linewidth=2,
+                    alpha=0.85,
+                    linestyle=linestyle,
+                    label=_display_name.get(name, name),
+                )
         axe.set_title("(e) Internal State: Insulin Action $X$", fontweight="bold")
         axe.set_ylabel("$X$ (a.u.)", fontweight="bold")
         axe.grid(True, alpha=0.3, linestyle="--")
@@ -1357,25 +1510,50 @@ try:
         axf.grid(True, alpha=0.3, linestyle="--")
         # Use one shared legend only (placed above panel a).
 
-        # Single-line legend attached to the top of panel (a)
+        # Legends: place at the top-left of panel (b), split controller legend into 2 lines.
         handles, labels = axb.get_legend_handles_labels()
         if handles:
-            axa.legend(
+            ncol = max(1, int(np.ceil(len(labels) / 2.0)))
+            ctrl_leg = axb.legend(
                 handles,
                 labels,
-                loc="lower center",
-                bbox_to_anchor=(0.5, 1.22),
-                ncol=len(labels),
+                loc="upper left",
+                bbox_to_anchor=(0.01, 0.99),
+                ncol=ncol,
                 frameon=True,
                 fancybox=True,
                 shadow=False,
-                borderaxespad=0.0,
-                fontsize=11,
+                borderaxespad=0.2,
+                fontsize=10,
             )
+            axb.add_artist(ctrl_leg)
+
+        # Disturbance legend (if applicable): also in panel (b), under the controller legend.
+        if profile.get("windows"):
+            kinds = {str(w.get("kind", "disturbance")).lower() for w in profile["windows"]}
+
+            dist_handles = [Patch(facecolor="white", edgecolor="gray", linewidth=1.0, label="Normal")]
+            if "stress" in kinds:
+                dist_handles.append(Patch(facecolor="gray", alpha=0.12, edgecolor="gray", linewidth=1.0, label="Stress"))
+            if "activity" in kinds:
+                dist_handles.append(
+                    Patch(facecolor="#1f77b4", alpha=0.10, edgecolor="#1f77b4", linewidth=1.0, label="Activity")
+                )
+
+            dist_leg = axb.legend(
+                handles=dist_handles,
+                loc="upper left",
+                bbox_to_anchor=(0.01, 0.80),
+                ncol=len(dist_handles),
+                frameon=True,
+                fancybox=True,
+                fontsize=9,
+                borderaxespad=0.2,
+            )
+            axb.add_artist(dist_leg)
 
         # Remove global title and reduce top whitespace.
-        # Keep room only for the legend above (a).
-        fig6.tight_layout(rect=[0.02, 0.02, 0.98, 0.94])
+        fig6.tight_layout(rect=[0.02, 0.02, 0.98, 0.98])
 
         fig6_png = os.path.join(comparison_path, "nmpc_multiday_6panel.png")
         fig6.savefig(fig6_png, dpi=300, bbox_inches="tight", facecolor="white", edgecolor="none")

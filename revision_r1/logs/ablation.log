@@ -1,0 +1,70 @@
+ablation: 540 jobs, 540 to run
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mojyx/Documents/Mojarab/Research/Insuling/safe-predictive-simglucose/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[10/540] 57s last=abl_no_cbf/meals/adolescent007_s0 (24s)
+[20/540] 81s last=abl_no_cbf/meals/adult003_s0 (24s)
+[30/540] 122s last=abl_no_cbf/mixed/adult008_s0 (21s)
+[40/540] 146s last=abl_no_cbf/mixed/child002_s0 (22s)
+[50/540] 185s last=abl_no_cbf/mixed/child008_s0 (22s)
+[60/540] 210s last=abl_cbf_set/mixed/adolescent004_s0 (22s)
+[70/540] 238s last=abl_cbf_set/mixed/adolescent009_s0 (21s)
+[80/540] 273s last=abl_cbf_set/mixed/adult004_s0 (22s)
+[90/540] 302s last=abl_cbf_set/mixed/adult010_s0 (21s)
+[100/540] 335s last=abl_cbf_set/mixed/child006_s0 (21s)
+[110/540] 367s last=abl_gp_zero/mixed/adolescent002_s0 (24s)
+[120/540] 405s last=abl_gp_zero/mixed/adolescent007_s0 (24s)
+[130/540] 438s last=abl_gp_zero/mixed/adult003_s0 (28s)
+[140/540] 479s last=abl_gp_zero/mixed/adult008_s0 (27s)
+[150/540] 519s last=abl_gp_zero/mixed/child004_s0 (26s)
+[160/540] 549s last=abl_gp_zero/meals/child010_s0 (20s)
+[170/540] 585s last=abl_gp_hold/mixed/adolescent005_s0 (24s)
+[180/540] 617s last=abl_gp_hold/meals/adult002_s0 (22s)
+[190/540] 643s last=abl_gp_hold/mixed/adult006_s0 (21s)
+[200/540] 676s last=abl_gp_hold/meals/child003_s0 (21s)
+[210/540] 706s last=abl_gp_hold/mixed/child007_s0 (24s)
+[220/540] 744s last=abl_k0/mixed/adolescent003_s0 (23s)
+[230/540] 769s last=abl_k0/mixed/adolescent008_s0 (21s)
+[240/540] 807s last=abl_k0/mixed/adult004_s0 (22s)
+[250/540] 833s last=abl_k0/mixed/adult009_s0 (20s)
+[260/540] 866s last=abl_k0/mixed/child005_s0 (22s)
+[270/540] 893s last=abl_k0/mixed/child010_s0 (20s)
+[280/540] 926s last=abl_no_shield/mixed/adolescent006_s0 (22s)
+[290/540] 954s last=abl_no_shield/mixed/adult002_s0 (20s)
+[300/540] 989s last=abl_no_shield/meals/adult008_s0 (19s)
+[310/540] 1012s last=abl_no_shield/mixed/child003_s0 (18s)
+[320/540] 1046s last=abl_no_shield/mixed/child008_s0 (19s)
+[330/540] 1070s last=abl_shield_mean/mixed/adolescent004_s0 (20s)
+[340/540] 1100s last=abl_shield_mean/mixed/adolescent009_s0 (20s)
+[350/540] 1133s last=abl_shield_mean/mixed/adult005_s0 (22s)
+[360/540] 1163s last=abl_shield_mean/mixed/adult010_s0 (21s)
+[370/540] 1192s last=abl_shield_mean/mixed/child006_s0 (20s)
+[380/540] 1221s last=abl_no_pulse_gate/mixed/adolescent002_s0 (23s)
+[390/540] 1254s last=abl_no_pulse_gate/mixed/adolescent007_s0 (21s)
+[400/540] 1283s last=abl_no_pulse_gate/meals/adult003_s0 (23s)
+[410/540] 1317s last=abl_no_pulse_gate/mixed/adult008_s0 (20s)
+[420/540] 1356s last=abl_no_pulse_gate/mixed/child004_s0 (29s)
+[430/540] 1383s last=abl_no_pulse_gate/mixed/child009_s0 (21s)
+[440/540] 1416s last=mode_oracle/mixed/adolescent005_s0 (22s)
+[450/540] 1445s last=mode_oracle/meals/adolescent010_s0 (21s)
+[460/540] 1475s last=mode_oracle/mixed/adult006_s0 (24s)
+[470/540] 1506s last=mode_oracle/meals/child003_s0 (19s)
+[480/540] 1537s last=mode_oracle/meals/child008_s0 (21s)
+[490/540] 1576s last=mode_detected/mixed/adolescent003_s0 (27s)
+[500/540] 1599s last=mode_detected/mixed/adolescent008_s0 (19s)
+[510/540] 1631s last=mode_detected/meals/adult005_s0 (19s)
+[520/540] 1655s last=mode_detected/mixed/adult009_s0 (19s)
+[530/540] 1688s last=mode_detected/mixed/child005_s0 (20s)
+[540/540] 1709s last=mode_detected/mixed/child009_s0 (21s)
+done

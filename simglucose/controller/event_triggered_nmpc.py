@@ -21,6 +21,7 @@ from typing import Optional, Sequence, Tuple
 import numpy as np
 
 from .base import Action, Controller
+from .disturbance_estimator import DisturbanceEstimator
 
 
 def _rbf_kernel(x1: np.ndarray, x2: np.ndarray, *, lengthscale: float, variance: float) -> np.ndarray:
@@ -211,9 +212,15 @@ class EventTriggeredNMPCController(Controller):
         pulse_minutes: float = 5.0,
         cooldown_minutes: float = 30.0,
         suspend_minutes: float = 15.0,
+        # When suspending due to predicted hypoglycemia, optionally keep a small fraction
+        # of the base basal rate (helps avoid rebound hyperglycemia).
+        suspend_basal_scale: float = 0.0,
         uncertainty_k: float = 1.0,
         verbose: bool = True,
         forecaster: Optional[DualMemoryBGForecaster] = None,
+        # Optional online disturbance inference (stress/activity) from residuals.
+        use_disturbance_estimator: bool = True,
+        disturbance_estimator: Optional[DisturbanceEstimator] = None,
     ):
         super().__init__(init_state=np.zeros(1))
         self.base = base
@@ -235,9 +242,14 @@ class EventTriggeredNMPCController(Controller):
         self.pulse_minutes = float(pulse_minutes)
         self.cooldown_minutes = float(cooldown_minutes)
         self.suspend_minutes = float(suspend_minutes)
+        self.suspend_basal_scale = float(suspend_basal_scale)
         self.uncertainty_k = float(uncertainty_k)
         self.verbose = bool(verbose)
         self.forecaster = forecaster if forecaster is not None else DualMemoryBGForecaster()
+        self.use_disturbance_estimator = bool(use_disturbance_estimator)
+        self.disturbance_estimator = disturbance_estimator if disturbance_estimator is not None else DisturbanceEstimator()
+
+        self._last_action: Optional[Action] = None
 
         self._cooldown_steps = 0
         self._pulse_steps = 0
@@ -268,6 +280,10 @@ class EventTriggeredNMPCController(Controller):
         self._dbg_meal_rate: list[float] = []
         self._dbg_in_postmeal: list[int] = []
         self._dbg_hyper_pulses_since_meal: list[int] = []
+        self._dbg_kp1_hat: list[float] = []
+        self._dbg_fsnc_hat: list[float] = []
+        self._dbg_kp1_std: list[float] = []
+        self._dbg_fsnc_std: list[float] = []
 
         # Short observed history for derivative estimation (time, BG)
         self._obs_time: list[datetime] = []
@@ -302,10 +318,15 @@ class EventTriggeredNMPCController(Controller):
         self._dbg_meal_rate.clear()
         self._dbg_in_postmeal.clear()
         self._dbg_hyper_pulses_since_meal.clear()
+        self._dbg_kp1_hat.clear()
+        self._dbg_fsnc_hat.clear()
+        self._dbg_kp1_std.clear()
+        self._dbg_fsnc_std.clear()
         self._obs_time.clear()
         self._obs_bg.clear()
         self._last_meal_time = None
         self._hyper_pulses_since_meal = 0
+        self._last_action = None
         try:
             self.base.reset()
         except Exception:
@@ -337,6 +358,10 @@ class EventTriggeredNMPCController(Controller):
         meal_rate_g_per_min: float,
         in_postmeal: int,
         hyper_pulses_since_meal: int,
+        kp1_hat: float = 1.0,
+        kp1_std: float = 0.20,
+        fsnc_hat: float = 1.0,
+        fsnc_std: float = 0.20,
     ) -> None:
         if not isinstance(t_now, datetime):
             return
@@ -360,6 +385,10 @@ class EventTriggeredNMPCController(Controller):
         self._dbg_meal_rate.append(float(meal_rate_g_per_min))
         self._dbg_in_postmeal.append(int(in_postmeal))
         self._dbg_hyper_pulses_since_meal.append(int(hyper_pulses_since_meal))
+        self._dbg_kp1_hat.append(float(kp1_hat))
+        self._dbg_kp1_std.append(float(kp1_std))
+        self._dbg_fsnc_hat.append(float(fsnc_hat))
+        self._dbg_fsnc_std.append(float(fsnc_std))
 
     def get_debug_df(self):
         """Return a pandas DataFrame indexed by Time with trigger diagnostics."""
@@ -388,6 +417,10 @@ class EventTriggeredNMPCController(Controller):
                 "meal_rate": self._dbg_meal_rate,
                 "in_postmeal": self._dbg_in_postmeal,
                 "hyper_pulses_since_meal": self._dbg_hyper_pulses_since_meal,
+                "kp1_mult_hat": self._dbg_kp1_hat,
+                "kp1_mult_std": self._dbg_kp1_std,
+                "Fsnc_mult_hat": self._dbg_fsnc_hat,
+                "Fsnc_mult_std": self._dbg_fsnc_std,
             },
             index=pd.to_datetime(self._dbg_time),
         )
@@ -395,7 +428,6 @@ class EventTriggeredNMPCController(Controller):
         return df
 
     def policy(self, observation, reward, done, **info):
-        base_action = self.base.policy(observation, reward, done, **info)
         sample_time = float(info.get("sample_time", 5))
 
         t_now = info.get("time", None)
@@ -445,6 +477,46 @@ class EventTriggeredNMPCController(Controller):
                     d2_obs = float(d2[-1])
                     d3_obs = float(d3[-1])
 
+        # Default estimator outputs
+        kp1_hat, kp1_std, fsnc_hat, fsnc_std = 1.0, 0.20, 1.0, 0.20
+
+        # Use GP mean slope near-term as a lightweight "model slope" for residual computation.
+        d1_model = float("nan")
+        if isinstance(t_now, datetime):
+            future_grid_all = np.arange(0.0, self.prediction_horizon_minutes + 1e-9, 5.0)
+            mu_all, sig_all = self.forecaster.predict(t_now, future_grid_all)
+            mu_all = np.asarray(mu_all, dtype=float)
+            if mu_all.size >= 2 and np.isfinite(mu_all[0]) and np.isfinite(bg_now_f):
+                # Bias-correct so mu(0) aligns to current BG
+                delta = float(np.clip(bg_now_f - mu_all[0], -40.0, 40.0))
+                mu_all = mu_all + delta
+            if mu_all.size >= 2 and np.all(np.isfinite(mu_all[:2])):
+                d1_model = float((mu_all[1] - mu_all[0]) / 5.0)  # mg/dL/min
+
+            # Update estimator using previous delivered insulin (from last action) to avoid double-updating base PID.
+            insulin_prev = 0.0
+            if isinstance(self._last_action, Action):
+                insulin_prev = float(getattr(self._last_action, "basal", 0.0)) + float(getattr(self._last_action, "bolus", 0.0))
+
+            if self.use_disturbance_estimator and np.isfinite(d1_obs) and np.isfinite(d1_model) and np.isfinite(bg_now_f):
+                try:
+                    self.disturbance_estimator.update(
+                        t_now=t_now,
+                        bg_now=float(bg_now_f),
+                        d1_obs=float(d1_obs),
+                        d1_model=float(d1_model),
+                        insulin_u_per_min=float(insulin_prev),
+                        meal_g_per_min=float(meal_rate_f),
+                    )
+                    kp1_hat, kp1_std, fsnc_hat, fsnc_std = self.disturbance_estimator.get()
+                except Exception:
+                    pass
+
+        # Feed estimated modifiers to the base controller (model/safety checks) instead of any true env modifiers.
+        info_mod = dict(info)
+        info_mod["param_mods"] = {"kp1_mult": float(kp1_hat), "Fsnc_mult": float(fsnc_hat)}
+        base_action = self.base.policy(observation, reward, done, **info_mod)
+
         # timers
         if self._cooldown_steps > 0:
             self._cooldown_steps -= 1
@@ -467,7 +539,19 @@ class EventTriggeredNMPCController(Controller):
         # observed derivatives
         # (already computed above; keep as-is)
 
+        # Adaptive thresholds based on inferred disturbance:
+        # - activity (Fsnc_hat>1): raise hypo threshold and be more conservative
+        # - stress (kp1_hat>1): lower hyper threshold and trigger earlier
+        hypo_thr = float(self.hypo_threshold)
+        hyper_thr = float(self.hyper_threshold)
+        bg_trigger = float(self.bg_trigger)
+        if self.use_disturbance_estimator:
+            hypo_thr = float(np.clip(hypo_thr + 12.0 * max(0.0, fsnc_hat - 1.0), 70.0, 95.0))
+            hyper_thr = float(np.clip(hyper_thr - 15.0 * max(0.0, kp1_hat - 1.0), 150.0, 180.0))
+            bg_trigger = float(np.clip(bg_trigger - 10.0 * max(0.0, kp1_hat - 1.0), 140.0, 160.0))
+
         if self._suspend_steps > 0:
+            bas = float(getattr(base_action, "basal", 0.0))
             self._append_debug(
                 t_now,
                 bg_now=bg_now_f,
@@ -489,8 +573,15 @@ class EventTriggeredNMPCController(Controller):
                 meal_rate_g_per_min=meal_rate_f,
                 in_postmeal=int(in_postmeal),
                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                kp1_hat=kp1_hat,
+                kp1_std=kp1_std,
+                fsnc_hat=fsnc_hat,
+                fsnc_std=fsnc_std,
             )
-            return Action(basal=0.0, bolus=0.0)
+            # Keep a small fraction of basal if configured; never deliver extra bolus during suspend.
+            out = Action(basal=bas * float(self.suspend_basal_scale), bolus=0.0)
+            self._last_action = out
+            return out
 
         if self._pulse_steps > 0:
             bol = float(getattr(base_action, "bolus", 0.0))
@@ -516,8 +607,14 @@ class EventTriggeredNMPCController(Controller):
                 meal_rate_g_per_min=meal_rate_f,
                 in_postmeal=int(in_postmeal),
                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                kp1_hat=kp1_hat,
+                kp1_std=kp1_std,
+                fsnc_hat=fsnc_hat,
+                fsnc_std=fsnc_std,
             )
-            return Action(basal=bas, bolus=bol + float(self._active_pulse_u_per_min))
+            out = Action(basal=bas, bolus=bol + float(self._active_pulse_u_per_min))
+            self._last_action = out
+            return out
 
         if not isinstance(t_now, datetime):
             self._append_debug(
@@ -541,12 +638,18 @@ class EventTriggeredNMPCController(Controller):
                 meal_rate_g_per_min=meal_rate_f,
                 in_postmeal=int(in_postmeal),
                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                kp1_hat=kp1_hat,
+                kp1_std=kp1_std,
+                fsnc_hat=fsnc_hat,
+                fsnc_std=fsnc_std,
             )
+            self._last_action = base_action
             return base_action
 
         # Forecast on a fixed grid (minutes ahead).
         # Include 0 min so we can calibrate the GP mean to the currently observed BG
         # (prevents biased envelopes that drift away from the real trace late in long runs).
+        # (mu_all/sig_all computed above if t_now was valid; recompute for clarity if missing)
         future_grid_all = np.arange(0.0, self.prediction_horizon_minutes + 1e-9, 5.0)
         mu_all, sig_all = self.forecaster.predict(t_now, future_grid_all)
 
@@ -587,13 +690,13 @@ class EventTriggeredNMPCController(Controller):
             d3_mu_max = float(np.max(d3))
             d3_mu_min = float(np.min(d3))
 
-        if pred_low < self.hypo_threshold:
+        if pred_low < hypo_thr:
             self._suspend_steps = self._steps(self.suspend_minutes, sample_time)
             self._cooldown_steps = self._steps(self.cooldown_minutes, sample_time)
             if self.verbose:
                 print(
                     f"[EventTriggered] SUSPEND for {self.suspend_minutes:.0f} min "
-                    f"(min lower={pred_low:.1f} < {self.hypo_threshold:.1f})",
+                    f"(min lower={pred_low:.1f} < {hypo_thr:.1f})",
                     flush=True,
                 )
             self._append_debug(
@@ -617,15 +720,22 @@ class EventTriggeredNMPCController(Controller):
                 meal_rate_g_per_min=meal_rate_f,
                 in_postmeal=int(in_postmeal),
                 hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                kp1_hat=kp1_hat,
+                kp1_std=kp1_std,
+                fsnc_hat=fsnc_hat,
+                fsnc_std=fsnc_std,
             )
-            return Action(basal=0.0, bolus=0.0)
+            bas = float(getattr(base_action, "basal", 0.0))
+            out = Action(basal=bas * float(self.suspend_basal_scale), bolus=0.0)
+            self._last_action = out
+            return out
 
         # Hyper trigger:
         # - either classic "confident hyper" (upper bound crosses hyper_threshold),
         # - OR early-rise anticipation based on current BG + positive slope/acceleration.
         early_rise_pred = (
             np.isfinite(bg_now_f)
-            and (bg_now_f >= self.bg_trigger)
+            and (bg_now_f >= bg_trigger)
             and (np.isfinite(d1_mu_max) and d1_mu_max >= self.slope_trigger)
         ) or (
             np.isfinite(d2_mu_max) and d2_mu_max >= self.accel_trigger and np.isfinite(d1_mu_max) and d1_mu_max > 0.0
@@ -646,7 +756,7 @@ class EventTriggeredNMPCController(Controller):
         )
 
         early_rise = early_rise_pred or early_rise_obs
-        confident_hyper = pred_high > self.hyper_threshold
+        confident_hyper = pred_high > hyper_thr
 
         if self._cooldown_steps <= 0 and (confident_hyper or early_rise):
             # Hard limit: avoid >2 hyper pulses per meal window (prevents late 3rd pulse that can crash BG)
@@ -683,7 +793,7 @@ class EventTriggeredNMPCController(Controller):
             safety_margin = 10.0  # mg/dL margin above hypo_threshold
             accel_limit = -0.20   # mg/dL/min^2 (heuristic conservative)
             jerk_limit = -0.03    # mg/dL/min^3
-            if (pred_low < (self.hypo_threshold + safety_margin)) or (np.isfinite(d2_mu_min) and d2_mu_min < accel_limit) or (np.isfinite(d3_mu_min) and d3_mu_min < jerk_limit):
+            if (pred_low < (hypo_thr + safety_margin)) or (np.isfinite(d2_mu_min) and d2_mu_min < accel_limit) or (np.isfinite(d3_mu_min) and d3_mu_min < jerk_limit):
                 self._append_debug(
                     t_now,
                     bg_now=bg_now_f,
@@ -705,6 +815,10 @@ class EventTriggeredNMPCController(Controller):
                     meal_rate_g_per_min=meal_rate_f,
                     in_postmeal=int(in_postmeal),
                     hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                    kp1_hat=kp1_hat,
+                    kp1_std=kp1_std,
+                    fsnc_hat=fsnc_hat,
+                    fsnc_std=fsnc_std,
                 )
                 return base_action
 
@@ -765,8 +879,14 @@ class EventTriggeredNMPCController(Controller):
                     meal_rate_g_per_min=meal_rate_f,
                     in_postmeal=int(in_postmeal),
                     hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+                    kp1_hat=kp1_hat,
+                    kp1_std=kp1_std,
+                    fsnc_hat=fsnc_hat,
+                    fsnc_std=fsnc_std,
                 )
-                return Action(basal=bas, bolus=bol + pulse)
+                out = Action(basal=bas, bolus=bol + pulse)
+                self._last_action = out
+                return out
 
         self._append_debug(
             t_now,
@@ -789,6 +909,11 @@ class EventTriggeredNMPCController(Controller):
             meal_rate_g_per_min=meal_rate_f,
             in_postmeal=int(in_postmeal),
             hyper_pulses_since_meal=int(self._hyper_pulses_since_meal),
+            kp1_hat=kp1_hat,
+            kp1_std=kp1_std,
+            fsnc_hat=fsnc_hat,
+            fsnc_std=fsnc_std,
         )
+        self._last_action = base_action
         return base_action
 

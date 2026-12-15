@@ -1,0 +1,1550 @@
+[
+ {
+  "id": "env_gp/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gp/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0
+   },
+   "model": "true",
+   "name": "env_gp"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_set/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "set"
+   },
+   "model": "true",
+   "name": "env_set"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gpcap/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_cap"
+   },
+   "model": "true",
+   "name": "env_gpcap"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_gptight/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "cbf_bound": "gp_tight"
+   },
+   "model": "true",
+   "name": "env_gptight"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adolescent#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/adolescent001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/adolescent001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adolescent#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adult#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/adult001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/adult001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "adult#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/meals/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "child#001",
+  "scenario": "meals",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/child001_s100",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 100,
+  "days": 3,
+  "perturb": {}
+ },
+ {
+  "id": "env_fixedmean/mixed/child001_s101",
+  "spec": {
+   "type": "proposed",
+   "cfg": {
+    "q_d": 0.4,
+    "ell": 20.0,
+    "sf": 1.5,
+    "sn": 0.05,
+    "d_min": -0.25,
+    "gamma": 0.3,
+    "k_sigma": 2.0,
+    "UBWC": 160,
+    "bmax_frac": 0.05,
+    "slope_min": 1.0,
+    "tau_m": 0.0
+   },
+   "model": "true",
+   "name": "env_fixedmean"
+  },
+  "subject": "child#001",
+  "scenario": "mixed",
+  "seed": 101,
+  "days": 3,
+  "perturb": {}
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "adolescent#001": {
+    "Vg_dL_per_kg": 1.6818,
+    "true_plasma_glucose_Q1_over_Vg": 149.02,
+    "true_cgm_glucose_Gsc_over_Vg": 149.02,
+    "original_predictor_initial_value_Q1_times_Vg": 421.4958037848,
+    "ratio_predicted_to_true": 2.8284512399999997,
+    "original_worst_case_check_at_basal": {
+      "is_safe": false,
+      "min": 350.0,
+      "max": 350.0
+    }
+  },
+  "adult#001": {
+    "Vg_dL_per_kg": 1.9152,
+    "true_plasma_glucose_Q1_over_Vg": 138.56,
+    "true_cgm_glucose_Gsc_over_Vg": 138.56,
+    "original_predictor_initial_value_Q1_times_Vg": 508.2368385024,
+    "ratio_predicted_to_true": 3.66799104,
+    "original_worst_case_check_at_basal": {
+      "is_safe": false,
+      "min": 350.0,
+      "max": 350.0
+    }
+  },
+  "child#001": {
+    "Vg_dL_per_kg": 1.919425692,
+    "true_plasma_glucose_Q1_over_Vg": 141.2046604000547,
+    "true_cgm_glucose_Gsc_over_Vg": 141.2046604000547,
+    "original_predictor_initial_value_Q1_times_Vg": 520.2255020024061,
+    "ratio_predicted_to_true": 3.6841949871096786,
+    "original_worst_case_check_at_basal": {
+      "is_safe": false,
+      "min": 350.0,
+      "max": 350.0
+    }
+  }
+}
